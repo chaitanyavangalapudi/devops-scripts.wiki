@@ -1,5 +1,7 @@
 # Different commands to find the process running on a port:
 
+Run all the commands below as sudo:
+
 ## lsof -i tcp:8080
 
 > [root@localhost ~]# lsof -i tcp:8080 | grep LISTEN
