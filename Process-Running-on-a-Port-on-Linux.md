@@ -1,5 +1,9 @@
 # Different commands to find the process running on a port:
 
+Before running below commands, make sure utilities are installed.
+
+### yum install net-tools lsof psmisc
+
 Run all the commands below as sudo:
 
 ## lsof -i tcp:8080
