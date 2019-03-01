@@ -38,17 +38,38 @@ Type a strong passphrase and retype, Remember the passphrase for later use. Let 
 
 This will generate two files in ~/.ssh directory : _deploy-privatekey-rsa & deploy-privatekey-rsa.pub_
 
+> deploymentuser@remote:~$ ls -lah .ssh/
+
+> -rw------- 1 deploymentuser deploymentuser 1.7K Oct 19 11:56 deploy-privatekey_rsa
+> -rw-r--r-- 1 deploymentuser deploymentuser  400 Oct 19 11:56 deploy-privatekey_rsa.pub
+
+
 Copy the public key to authorized_keys by running `cat ~/.ssh/test-privatekey-rsa.pub  >> ~/.ssh/authorized_keys`
 
 Run below commands
 
-`chmod go-w ~/`
-`chmod 700 ~/.ssh`
-`chmod 600 ~/.ssh/authorized_keys`
+* chmod go-w ~/
+* chmod 700 ~/.ssh
+* chmod 600 ~/.ssh/authorized_keys
 
+By these commands we:
 
+1. deny all, except the owner, to write in home directory;
+1. reading, login and writes are available only for the owner with .ssh settings;
+1. only the owner can read and save changes to file.ssh / authorized _ keys.
 
 Step 2.3 - copy generated private key to Jenkins box
 
 `scp ~/.ssh/deploy-privatekey-rsa  jenkins@jenkins.host.com:/home/jenkins/sshkeys/deploy-privatekey-rsa`
+
+For the first time we’re going to login by ssh directly from CI-server’s console. Ssh always asks, whether we trust the key or not. If the answer is no, connection will be closed. If yes — key will be saved in file ~/.ssh/known_hosts.
+
+After this setup, we will be able to run commands on remote deployment server without the need to type password.
+If you have entered passphrase, it will ask for passphrase.
+
+To check it from the console, run the command:
+
+ssh deploymentuser@192.34.22.9 ls /var/www/
+
+Enter the passphrase:  **passphrase2019**
 
