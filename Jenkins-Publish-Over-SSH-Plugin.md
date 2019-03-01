@@ -38,10 +38,10 @@ Type a strong passphrase and retype, Remember the passphrase for later use. Let 
 
 This will generate two files in ~/.ssh directory : _deploy-privatekey-rsa & deploy-privatekey-rsa.pub_
 
-> deploymentuser@remote:~$ ls -lah .ssh/
+> <br> deploymentuser@remote:~$ ls -lah .ssh/
 
-> -rw------- 1 deploymentuser deploymentuser 1.7K Oct 19 11:56 deploy-privatekey_rsa
-> -rw-r--r-- 1 deploymentuser deploymentuser  400 Oct 19 11:56 deploy-privatekey_rsa.pub
+> <br> -rw------- 1 deploymentuser deploymentuser 1.7K Oct 19 11:56 deploy-privatekey_rsa
+> <br> -rw-r--r-- 1 deploymentuser deploymentuser  400 Oct 19 11:56 deploy-privatekey_rsa.pub
 
 
 Copy the public key to authorized_keys by running `cat ~/.ssh/test-privatekey-rsa.pub  >> ~/.ssh/authorized_keys`
@@ -72,4 +72,38 @@ To check it from the console, run the command:
 ssh deploymentuser@192.34.22.9 ls /var/www/
 
 Enter the passphrase:  **passphrase2019**
+
+Step 3 - Setup Private Key on Jenkins Server UI
+
+Now, Login to Jenkins server and follow the below steps to complete setup private key configuration.
+
+Manage Jenkins > Configure System
+
+Now go to option Publish Over SSH - and paste Private keys here. You have successfully added Linux host to Jenkins Server. Now, you can execute commands using Publish over SSH plugin. 
+
+Select "Use password authentication, or use a different key" , Enter Server Name, Username, passphrase, Path to private key on Jenkins host
+
+Step 4 - Execute SSH commands using Declarative pipeline
+
+Use below snippet to run commands remotely
+
+`stage('SSH transfer') {`
+ `script {`
+  `sshPublisher(`
+   `continueOnError: false, failOnError: true,`
+   `publishers: [`
+    `sshPublisherDesc(`
+     `configName: "${env.SSH_CONFIG_NAME}",`
+     `verbose: true,`
+     `transfers: [`
+      `sshTransfer(`
+       `sourceFiles: "${path_to_file}/${file_name}, ${path_to_file}/${file_name}",`
+       `removePrefix: "${path_to_file}",`
+       `remoteDirectory: "${remote_dir_path}",`
+       `execCommand: "run commands after copy?"`
+      `)`
+     `])`
+   `])`
+ `}`
+`}`
 
