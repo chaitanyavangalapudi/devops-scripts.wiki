@@ -109,9 +109,28 @@ stage('SSH transfer') {
 }
 ```
 
+By default, the plugin makes the build "UNSTABLE" if there are errors. You can change this behavior by adding FailOnError: true, which tells it to fail the job if there are any problems. 
+
+If you want to have more transfers or commands to run, the sshTransfer block can be repeatedly used as:
+
+```
+transfers:[
+  sshTransfer(
+    execCommand: "Run commands before copy?"
+   ),
+  sshTransfer(
+    sourceFiles:"${path_to_file}/${file_name}, ${path_to_file}/${file_name}",
+    removePrefix: "${path_to_file}",
+    remoteDirectory: "${remote_dir_path}",
+    execCommand: "run commands after copy?"
+  )
+])
+
+```
 ### References:
 
 * https://wiki.jenkins.io/display/JENKINS/Publish+Over+SSH+Plugin
 * https://github.com/jenkinsci/publish-over-ssh-plugin
 * http://www.linuxproblem.org/art_9.html
+
 
