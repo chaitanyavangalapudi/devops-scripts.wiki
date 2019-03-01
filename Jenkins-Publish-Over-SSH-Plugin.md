@@ -87,23 +87,22 @@ Step 4 - Execute SSH commands using Declarative pipeline
 
 Use below snippet to run commands remotely
 
-`stage('SSH transfer') {`
- `script {`
-  `sshPublisher(`
-   `continueOnError: false, failOnError: true,`
-   `publishers: [`
-    `sshPublisherDesc(`
-     `configName: "${env.SSH_CONFIG_NAME}",`
-     `verbose: true,`
-     `transfers: [`
-      `sshTransfer(`
-       `sourceFiles: "${path_to_file}/${file_name}, ${path_to_file}/${file_name}",`
-       `removePrefix: "${path_to_file}",`
-       `remoteDirectory: "${remote_dir_path}",`
-       `execCommand: "run commands after copy?"`
-      `)`
-     `])`
-   `])`
- `}`
-`}`
-
+`1. stage('SSH transfer') {`
+`1.  script {`
+`1.   sshPublisher(`
+`1.    continueOnError: false, failOnError: true,`
+`1.    publishers: [`
+`1.     sshPublisherDesc(`
+`1.      configName: "${env.SSH_CONFIG_NAME}",`
+`1.      verbose: true,`
+`1.      transfers: [`
+`1.       sshTransfer(`
+`1.        sourceFiles: "${path_to_file}/${file_name}, ${path_to_file}/${file_name}",`
+`1.        removePrefix: "${path_to_file}",`
+`1.        remoteDirectory: "${remote_dir_path}",`
+`1.        execCommand: "run commands after copy?"`
+`1.       )`
+`1.      ])`
+`1.    ])`
+`1.  }`
+`1. }`
