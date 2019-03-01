@@ -87,7 +87,7 @@ Step 4 - Execute SSH commands using Declarative pipeline
 
 Use below snippet to run commands remotely
 
-
+```
 stage('SSH transfer') {
  script {
   sshPublisher(
@@ -107,6 +107,7 @@ stage('SSH transfer') {
    ])
  }
 }
+```
 
 ### References:
 
