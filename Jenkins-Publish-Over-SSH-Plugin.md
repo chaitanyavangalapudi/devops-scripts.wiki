@@ -87,22 +87,30 @@ Step 4 - Execute SSH commands using Declarative pipeline
 
 Use below snippet to run commands remotely
 
-`1. stage('SSH transfer') {`
-`1.  script {`
-`1.   sshPublisher(`
-`1.    continueOnError: false, failOnError: true,`
-`1.    publishers: [`
-`1.     sshPublisherDesc(`
-`1.      configName: "${env.SSH_CONFIG_NAME}",`
-`1.      verbose: true,`
-`1.      transfers: [`
-`1.       sshTransfer(`
-`1.        sourceFiles: "${path_to_file}/${file_name}, ${path_to_file}/${file_name}",`
-`1.        removePrefix: "${path_to_file}",`
-`1.        remoteDirectory: "${remote_dir_path}",`
-`1.        execCommand: "run commands after copy?"`
-`1.       )`
-`1.      ])`
-`1.    ])`
-`1.  }`
-`1. }`
+
+`stage('SSH transfer') {`
+`<br> script {`
+`<br>  sshPublisher(`
+`<br>   continueOnError: false, failOnError: true,`
+`<br>   publishers: [`
+`<br>    sshPublisherDesc(`
+`<br>     configName: "${env.SSH_CONFIG_NAME}",`
+`<br>     verbose: true,`
+`<br>     transfers: [`
+`<br>      sshTransfer(`
+`<br>       sourceFiles: "${path_to_file}/${file_name}, ${path_to_file}/${file_name}",`
+`<br>       removePrefix: "${path_to_file}",`
+`<br>       remoteDirectory: "${remote_dir_path}",`
+`<br>       execCommand: "run commands after copy?"`
+`<br>      )`
+`<br>     ])`
+`<br>   ])`
+`<br> }`
+`<br> }`
+
+### References:
+
+* https://wiki.jenkins.io/display/JENKINS/Publish+Over+SSH+Plugin
+* https://github.com/jenkinsci/publish-over-ssh-plugin
+* http://www.linuxproblem.org/art_9.html
+
