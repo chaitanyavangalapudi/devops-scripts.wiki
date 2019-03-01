@@ -1,11 +1,11 @@
 **Publish Over SSH** is one of the useful plugins to execute commands on Remote Linux Systems.
 In this article let us deploy Spring Boot application jar on remote CentOS Linux system.
 
-Task: Assume that Remote System IP where we need to deploy our application is 1.3.2.9 and remote user is "**deploymentuser**" and we need to run sftp/scp/ssh from Jenkins box to Deployment box without the need to enter password.
+Task: Assume that Remote System IP where we need to deploy our application is 192.34.22.9 and remote user is "**deploymentuser**" and we need to run sftp/scp/ssh from Jenkins box to Deployment box without the need to enter password.
 
 Publish Over SSH plugin runs something similar to this. privatekey-rsa is supplied in Text Area in Jenkins UI or absolute path to this file on Jenkins box is supplied.
 
-`sftp -i /home/jenkins/.ssh/privatekey-rsa deploymentuser@1.3.2.9 `
+`sftp -i /home/jenkins/.ssh/privatekey-rsa deploymentuser@192.34.22.9 `
 
 # Step 1- Install Plugins - To install **Publish over SSH** plugin & **SSH Credentials** plugin
 
@@ -18,4 +18,37 @@ Check to restart Jenkins when installation is complete, login to Jenkins after s
 # Step 2- Generate the Private and Public key pair
 
 In order to set up communication between Jenkins server and Remote Linux server, we need to generate Private Key (Placed at Jenkins server) and Public key (Placed on Remote Deployment Linux server) pair. 
+
+## Step 2.1 - Create Deployment user on Remote Host
+
+SSH to your remote Linux Server 192.34.22.9 as root by ssh root@192.34.22.9
+Create user **deploymentuser** by running  `useradd -m -s /bin/bash  deploymentuser`
+Change password for deploymentuser by running `passwd deploymentuser`
+
+## Step 2.2 - Login as deploymentuser and Generate keys
+
+Once deploymentuser is created successfully. Generate keys using the following command 
+Login as deploymentuser by using `su - deploymentuser`
+
+Let's generate key pair using ssh-keygen command.
+
+`ssh-keygen -f ~/.ssh/deploy-privatekey-rsa -o -t rsa -b 4096 -C "Deployment sshkey"`
+
+Type a strong passphrase and retype, Remember the passphrase for later use. Let us assume passphrase is "**passphrase2019**"
+
+This will generate two files in ~/.ssh directory : _deploy-privatekey-rsa & deploy-privatekey-rsa.pub_
+
+Copy the public key to authorized_keys by running `cat ~/.ssh/test-privatekey-rsa.pub  >> ~/.ssh/authorized_keys`
+
+Run below commands
+
+`chmod go-w ~/`
+`chmod 700 ~/.ssh`
+`chmod 600 ~/.ssh/authorized_keys`
+
+
+
+Step 2.3 - copy generated private key to Jenkins box
+
+`scp ~/.ssh/deploy-privatekey-rsa  jenkins@jenkins.host.com:/home/jenkins/sshkeys/deploy-privatekey-rsa`
 
