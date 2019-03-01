@@ -116,13 +116,13 @@ If you want to have more transfers or commands to run, the sshTransfer block can
 ```
 transfers:[
   sshTransfer(
-    execCommand: "Run commands before copy?"
+    execCommand: "ls -ltr"
    ),
   sshTransfer(
     sourceFiles:"${path_to_file}/${file_name}, ${path_to_file}/${file_name}",
     removePrefix: "${path_to_file}",
     remoteDirectory: "${remote_dir_path}",
-    execCommand: "run commands after copy?"
+    execCommand: "mkdir -p temp"
   )
 ])
 
