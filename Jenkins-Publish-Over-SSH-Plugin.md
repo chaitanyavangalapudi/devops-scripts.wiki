@@ -85,7 +85,9 @@ Select "Use password authentication, or use a different key" , Enter Server Name
 
 # Step 4 - Execute SSH commands using Declarative pipeline
 
-Use below snippet to run commands remotely
+Use below snippet to run commands remotely. 
+
+**Note:** You have to put the code from the snippet generator into script {} brackets because there is no declarative syntax for this plugin.
 
 ```
 stage('SSH transfer') {
@@ -125,8 +127,70 @@ transfers:[
     execCommand: "mkdir -p temp"
   )
 ])
+```
+
+Step 5 -  Optional - Grant **deploymentuser** user sudo access:
+If there is a need to execute some commands as sudo user, the user can be granted sudo access by following procedure below.
+
+Login Linux System as **root** and edit file /etc/sudoers
+```
+# vi /etc/sudoers
+and add this line: **deploymentuser - ALL=(ALL) NOPASSWD:ALL**
+
+# User privilege specification
+root    ALL=(ALL:ALL) ALL
+deploymentuser     ALL=(ALL) NOPASSWD:ALL
+```
+
+## Some Key Notes on Executing commands:
+
+The "Publish Over SSH plugin" opens SFTP connection to remote host using exec channel. In general, connection to remote host can be opened using either **exec** channel or **shell** channel.
+
+1. With shell channel the shell (on Unix/Linux it's sh or bash or ksh) is started and console is created (the same you see on the screen if you run them manually). You have a prompt which you can parse or use for detection of completion of command.
+1. With command/exec channel a shell instance is started for each command (actually the channel is opened for each command) and a command is passed as a parameter for the shell. It's easier to use command channel because you don't need to deal with command prompt. We can use compound commands if required in command channel. You can separate commands by ; or && or ||. So, to execute multiple commands, you could pass them to the exec channel by separating them with  ; or ||
+1. The command/exec channel does not allocate a pseudo terminal (PTY) for the session. As a consequence a different set of startup scripts is (might be) sourced (particularly for non-interactive sessions, .bash_profile is not sourced). And/or different branches in the scripts are taken, based on absence/presence of the TERM environment variable. So the environment might differ from the interactive session, you use with your SSH client. So, in your case, the PATH is probably set differently; and consequently the some commands like fuser executable cannot be found.
+
+**Ways to fix this, in preference order:**
+
+* Fix the command not to rely on a specific environment. Use a full path to air in the command.
+* Fix your startup scripts to set the PATH the same for both interactive and non-interactive sessions.
+* You can use an ~/.ssh/environment file to set your HOME and PATH variables.
+
+Since the plugin connects to remote host using SFTP, some of the commands can't be run directly other than those supported by sftp directly when you type help. In order to run the commands in shell mode via SFTP, you need to add "!" before the command. For example:
 
 ```
+[root@localhost ~]# sftp test@remotehost
+test@remotehost's password:
+Connected to remotehost.
+sftp> fuser
+Invalid command.
+sftp> /usr/sbin/fuser
+Invalid command.
+sftp> !fuser  -k 9999/tcp
+Shell exited with status 1
+sftp> !fuser  -k 9999/tcp || true
+sftp> quit
+```
+
+fuser command is used to kill a process running on a port. It returns error (exit code 1) if there is no process found. The shell returns exit code 127 if the command is not found. 
+To display the exit status of previously run command you can run: 
+
+```
+$ echo $?
+
+Output:
+
+127
+```
+If you want the command to return success (exit code 0) irrespective of the situation (if you use failOnError: true setting at sshPublisher level), you can use compound statement like below:
+
+```
+ sshTransfer(
+   execCommand: "!/usr/sbin/fuser -k 9999/tcp || true"
+ )
+```
+
+
 ### References:
 
 * https://wiki.jenkins.io/display/JENKINS/Publish+Over+SSH+Plugin
