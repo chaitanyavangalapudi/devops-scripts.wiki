@@ -58,7 +58,7 @@ By these commands we:
 1. reading, login and writes are available only for the owner with .ssh settings;
 1. only the owner can read and save changes to file.ssh / authorized _ keys.
 
-Step 2.3 - copy generated private key to Jenkins box
+## Step 2.3 - copy generated private key to Jenkins box
 
 `scp ~/.ssh/deploy-privatekey-rsa  jenkins@jenkins.host.com:/home/jenkins/sshkeys/deploy-privatekey-rsa`
 
@@ -73,17 +73,17 @@ ssh deploymentuser@192.34.22.9 ls /var/www/
 
 Enter the passphrase:  **passphrase2019**
 
-Step 3 - Setup Private Key on Jenkins Server UI
+# Step 3 - Setup Private Key on Jenkins Server UI
 
 Now, Login to Jenkins server and follow the below steps to complete setup private key configuration.
 
-Manage Jenkins > Configure System
+**Manage Jenkins > Configure System**
 
 Now go to option Publish Over SSH - and paste Private keys here. You have successfully added Linux host to Jenkins Server. Now, you can execute commands using Publish over SSH plugin. 
 
 Select "Use password authentication, or use a different key" , Enter Server Name, Username, passphrase, Path to private key on Jenkins host
 
-Step 4 - Execute SSH commands using Declarative pipeline
+# Step 4 - Execute SSH commands using Declarative pipeline
 
 Use below snippet to run commands remotely
 
