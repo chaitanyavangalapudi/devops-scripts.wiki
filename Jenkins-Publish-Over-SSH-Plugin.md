@@ -253,5 +253,8 @@ stage('Deploy') {
 * https://wiki.jenkins.io/display/JENKINS/Publish+Over+SSH+Plugin
 * https://github.com/jenkinsci/publish-over-ssh-plugin
 * http://www.linuxproblem.org/art_9.html
+* https://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id
+* https://linuxtechlab.com/how-to-easily-add-ssh-credentials-on-jenkins-server/
+* https://www.digitalocean.com/community/tutorials/how-to-configure-ssh-key-based-authentication-on-a-linux-server
 
 
