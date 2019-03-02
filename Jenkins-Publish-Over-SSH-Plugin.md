@@ -22,7 +22,7 @@ Publish Over SSH plugin runs something similar to this. privatekey-rsa is suppli
 
 # Step 1- Install Plugins - install **Publish over SSH** plugin & **SSH Credentials** plugin
 
-To add ssh credentials on Jenkins server, we need to have ‘SSH Credentials’ plugin installed on Jenkins server.
+To add ssh credentials on Jenkins server, we need to have ‘SSH Credentials’ plugin and **Credentials Binding Plugin ** installed on Jenkins server.
 Log in to Jenkins and navigate to `System > Manage Jenkins > Manage Plugins `
 
 After this, Select available plug-in tab > type "Publish over SSH" in the search bar and select it for installation.
