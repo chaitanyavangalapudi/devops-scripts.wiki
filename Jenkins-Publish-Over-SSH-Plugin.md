@@ -164,7 +164,7 @@ root    ALL=(ALL:ALL) ALL
 deploymentuser     ALL=(ALL) NOPASSWD:ALL
 ```
 
-## Some Key Notes on Executing commands:
+## Some Key Notes on Executing commands via Publish over SSH plugin:
 
 The "Publish Over SSH plugin" opens SFTP connection to remote host using **exec** channel. In general, connection to remote host can be opened using either **exec** channel or **shell** channel.
 
