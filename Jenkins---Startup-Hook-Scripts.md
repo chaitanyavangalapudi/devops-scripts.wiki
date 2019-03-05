@@ -56,5 +56,5 @@ With Jenkins 2 SMTP Configuration, Uncheck **Use SSL** checkbox and configure in
 
 References:
 
-https://wiki.jenkins.io/display/JENKINS/Features+controlled+by+system+properties
-https://www.fastmail.com/help/technical/ssltlsstarttls.html?domain=fastmail.fm
+* https://wiki.jenkins.io/display/JENKINS/Features+controlled+by+system+properties
+* https://www.fastmail.com/help/technical/ssltlsstarttls.html?domain=fastmail.fm
