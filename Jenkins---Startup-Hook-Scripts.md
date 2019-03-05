@@ -40,3 +40,8 @@ https_proxy=http://1.3.2.9:1234
 ```
 
 After this, restart jenkins and you can see the properties loaded by visiting $JENKINS_URL/systemInfo (e.g. http://localhost:8080/systemInfo) and see your system property defined.
+
+References:
+
+https://wiki.jenkins.io/display/JENKINS/Features+controlled+by+system+properties
+https://www.fastmail.com/help/technical/ssltlsstarttls.html?domain=fastmail.fm
