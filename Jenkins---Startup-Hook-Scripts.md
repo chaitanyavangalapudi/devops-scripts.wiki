@@ -41,6 +41,19 @@ https_proxy=http://1.3.2.9:1234
 
 After this, restart jenkins and you can see the properties loaded by visiting $JENKINS_URL/systemInfo (e.g. http://localhost:8080/systemInfo) and see your system property defined.
 
+This feature can be used for the scenarios where you need to configure TLS for SMTP. This is equilvalent to configuring 
+JAVA OPTIONS using 
+
+`JAVA_OPTIONS=-Dmail.smtp.starttls.enable=true`
+
+or
+
+edit /etc/default/jenkins with 
+
+`JAVA_ARGS="-Djava.awt.headless=true -Dmail.smtp.starttls.enable=true"`
+
+With Jenkins 2 SMTP Configuration, Uncheck **Use SSL** checkbox and configure init hook as stated above and your SMTP connections will work properly. 
+
 References:
 
 https://wiki.jenkins.io/display/JENKINS/Features+controlled+by+system+properties
