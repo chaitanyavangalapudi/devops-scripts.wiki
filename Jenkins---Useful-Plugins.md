@@ -30,6 +30,10 @@
 * Pipeline: Multibranch  - Enhances Pipeline plugin to handle branches better by automatically grouping builds from different branches.
 * Publish Over SSH - Send build artifacts over SSH
 * Static Analysis Utilities - This plug-in provides utilities for the static code analysis plug-ins.
+* SSH Credentials Plugin - Allows storage of SSH credentials in Jenkins
+* Credentials Binding - Allows credentials to be bound to environment variables for use from miscellaneous build steps.
+* NodeJS -  NodeJS Plugin executes NodeJS script as a build step
+* SSH Pipeline Steps - SSH Pipeline Steps plugin
 * Throttle Concurrent Builds Plug-in - This plugin allows for throttling the number of concurrent builds of a project running per node or globally.
 * Violation Comments to GitLab Plugin - Finds violations reported by code analyzers and comments GitLab merge requests with them.
 * Violations plugin - This plugin does reports on checkstyle, csslint, pmd, cpd, fxcop, pylint, jcReport, findbugs, and perlcritic violations.
