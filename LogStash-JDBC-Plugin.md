@@ -89,6 +89,18 @@ We can also use SQL statement directly like below
 
 ### Step 3.2 Define Filter section
 
+As part of filter section, we will use Mutate filter already installed. We want to remote underscores from the MySQL table field names and use camel convention for those fields in Elasticsearch. We do this by using rename feature Mutate filter. This filter provides many other operations, please visit filter [logstash-mutate-filter](https://www.elastic.co/guide/en/logstash/current/plugins-filters-mutate.html) for more information.
+
+```
+filter {
+   mutate {
+    rename => { "student_code" => "studentCode"}
+    rename => { "student_name" => "studentName"}
+    rename => { "student_category" => "studentCategory"}
+    rename => { "last_updated_date" => "lastUpdatedDate"}
+   }
+}
+```
 
 ### Step 3.3 Define Output section
 
