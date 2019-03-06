@@ -3,7 +3,7 @@
 Logstash JDBC Plugin is used to ingest data from any relational database with a JDBC interface into Logstash. 
 LogStash supports many other input types like kafka, file, jms, stomp, kinesis. It also supports output plugins like elasticsearch, file, kafka, mongodb.
 
-In this article, we will choose Elastic stack version 6.5.2 for all our experiments. Let us assume we are replicating data from MySQL 8.x to Elasticsearch 6.5.2.
+In this article, we will choose Elastic stack version 6.5.2 for all our experiments. Let us assume we are replicating data from MySQL 8.x to Elasticsearch 6.5.2. Follow the steps mentioned in the LogStash manual to install it.
 
 ## Step 1: Install required Logstash Plugins
 
@@ -38,14 +38,17 @@ Configuration file should contain an input section and an output section and opt
 ```
 input {
   jdbc {
+  ## Input Configs
   }
 }
 filter {
    mutate {
+  ## Filter Configs
    }
 }
 output {
   elasticsearch {
+  ## Output Configs
   }
 }
 ```
@@ -128,7 +131,7 @@ output {
 
 * **json_lines** - This codec will decode streamed JSON that is newline delimited. Encoding will emit a single JSON string ending in a @delimiter NOTE: Do not use this codec if your source input is line-oriented JSON, for example, redis or file inputs. Rather, use the json codec.
 
-Step 4: Putting it all together
+## Step 4: Putting it all together
 
 Let’s say you want to push all the rows in the student table to Elasticsearch. student table contains id (auto increment primary key),  id, student_name, student_code, student_category, type, status, grade, last_updated_date columns. Following will be the full configuration.
 
@@ -170,7 +173,26 @@ output {
 
 ```
 
+### Step 5: Running the logstash process via command line
+
+Place the configuration file in the logstash’s config directory. We run the logstash pipeline using the following command:
+
+$ logstash -w 1 -f /etc/logstash/conf.d/student-logstash.conf
+
+Open the following URL http://localhost:9200/student-index/student/IND 
+
+OR do 
+
+```
+curl -XGET  http://localhost:9200/student-index/student/IND
+curl -XGET http://localhost:9200/student-index?pretty=true
+```
+
 ## Scheduling LogStash jobs:
+
+With our earlier configurations, only the rows/data present at the time of running will be saved in Elasticsearch. In order to save the data that is modified/created after the process is run, we use scheduling capability of LogStash. In general, it is not advisable to run LogStash configuration only with schedule feature, use it in combination with tracking column field.
+
+Before going further on scheduling let us discuss some Common and Predefined LogStash Configurations that will be very useful for processing the data. 
 
 ### Common Configurations:
 
