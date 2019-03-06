@@ -396,6 +396,7 @@ input {
     type => "student"
     tracking_column => last_updated_date
     tracking_column_type => "timestamp"
+    last_run_metadata_path  => "/usr/share/logstash/.logstash_jdbc_lastrun_student"
     schedule =>"* * * * * *"
   }
   jdbc {
@@ -413,6 +414,7 @@ input {
     use_column_value => true
     tracking_column => last_updated_date
     tracking_column_type => "timestamp"
+    last_run_metadata_path  => "/usr/share/logstash/.logstash_jdbc_lastrun_lovdata"
     schedule =>"* * * * * *"
   }
 }
@@ -487,6 +489,7 @@ input {
     tags => ["student"]
     tracking_column => last_updated_date
     tracking_column_type => "timestamp"
+    last_run_metadata_path  => "/usr/share/logstash/.logstash_jdbc_lastrun_student"
     schedule =>"* * * * * *"
   }
   jdbc {
@@ -504,6 +507,7 @@ input {
     use_column_value => true
     tracking_column => last_updated_date
     tracking_column_type => "timestamp"
+    last_run_metadata_path  => "/usr/share/logstash/.logstash_jdbc_lastrun_lovdata"
     schedule =>"* * * * * *"
   }
 }
@@ -547,6 +551,9 @@ output {
 }
 
 ```
+
+**Note:** If any of the statements use the sql_last_value parameter (e.g. for ingesting only data changed since last run), each input should define its own **last_run_metadata_path** parameter. Failure to do so will result in undesired behaviour, as all inputs will store their state to the same (default) metadata file, effectively overwriting each other’s sql_last_value.
+
 Here we used both inputs as JDBC, output as Elasticsearch with mutate filter to rename the fields.
 We can have more complex configurations using combination of tags, type, input plugins, filter plugins and Output plugins.
 We can use complex regex during comparison, nested if/else conditions, multiple outputs for different entities.
