@@ -172,6 +172,22 @@ output {
 
 ## Advanced Configurations:
 
+There are some common configuration options like id, tags, type, codec that are supported by all input plugins.
+
+* **id field** - Add a unique ID to the plugin configuration. If no ID is specified, Logstash will generate one. It is strongly recommended to set this ID in your configuration. This is particularly useful when you have two or more plugins of the same type, for example, if you have 2 jdbc inputs. Adding a named ID in this case will help in monitoring Logstash when using the monitoring APIs.
+
+```
+input {
+  jdbc {
+    id => "my_plugin_id"
+  }
+}
+```
+
+* **tags** - Add any number of arbitrary tags to your event. This can be used for processing later.
+
+* **type** - Add a type field to all events handled by this input. Types are used mainly for filter activation. The type is stored as part of the event itself, so you can also use the type to search for it in Kibana. If you try to set a type on an event that already has one (for example when you send an event from a shipper to an indexer) then a new input will not override the existing type. A type set at the shipper stays with that event for its life even when sent to another Logstash server.
+
 Using scheduler/cron jobs:
 
 If you want to stash MySQL repeatedly based on a timestamp or some trackable column and ingest data into Elasticsearch, we can do that using tracking column & schedule parameters in input jdbc section.
@@ -200,27 +216,14 @@ input {
 }
 ```
 
-There are some common configuration options like id, tags, type, codec that are supported by all input plugins.
 
-* **id field** - Add a unique ID to the plugin configuration. If no ID is specified, Logstash will generate one. It is strongly recommended to set this ID in your configuration. This is particularly useful when you have two or more plugins of the same type, for example, if you have 2 jdbc inputs. Adding a named ID in this case will help in monitoring Logstash when using the monitoring APIs.
+**document_id** field from Output - Elasticsearch creates a unique id for every document in order to uniquely identify that. Since we run the configuration file again and again, it will create the same documents repeatedly. In order to prevent this, we use the document_id option. In our case, we chose **id** field from student table as our document_id of elastic index so that the plugin uses the primary key (id field) from student table as unique document id. Then Elasticsearch will not create multiple documents for the same record since it does not create documents with same document id. Then the existing one will get replaced with the newest ones. Then the newly added and changed records’ data will be present at the Elasticsearch.
 
-```
-input {
-  jdbc {
-    id => "my_plugin_id"
-  }
-}
-```
+**schedule** - Input from this plugin can be scheduled to run periodically according to a specific schedule. Any valid cron job expression to run the logstash configuration repeatedly.
 
-* **tags** - Add any number of arbitrary tags to your event. This can be used for processing later.
+**tracking_column** - The column whose value is to be tracked if use_column_value is set to true. 
 
-* **type** - Add a type field to all events handled by this input. Types are used mainly for filter activation. The type is stored as part of the event itself, so you can also use the type to search for it in Kibana. If you try to set a type on an event that already has one (for example when you send an event from a shipper to an indexer) then a new input will not override the existing type. A type set at the shipper stays with that event for its life even when sent to another Logstash server.
-
-
-
-
-
-id field - Elasticsearch creates a unique id for every document in order to uniquely identify that. Since we run the configuration file again and again, it will create the same documents repeatedly. In order to prevent this, we use the document_id option.
+**last_run_metadata_path** -  Path to file with last run time. 
 
 
 References:
