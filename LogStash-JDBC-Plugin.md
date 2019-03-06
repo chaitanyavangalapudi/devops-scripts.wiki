@@ -9,18 +9,19 @@ In this article, we will choose Elastic stack version 6.5.2 for all our experime
 
 We need to install the JDBC input plugin, Aggregate/Mutate filter plugin and Elasticsearch output plugin using the following commands:
 
+```
 [root@localhost logstash]# which logstash-plugin
 /usr/share/logstash/bin/logstash-plugin
 
 bin/logstash-plugin install logstash-input-jdbc
 bin/logstash-plugin install logstash-filter-mutate
 bin/logstash-plugin install logstash-output-elasticsearch
-
+```
 
 ## Step 2: Download the MySQL library for 8.x and put it in a path accessible by Logstash
 
-Download MySQL JDBC driver for 8.x for your operating system from https://dev.mysql.com/downloads/connector/j/
-and place it in /usr/share/logstash/lib/mysql-connector-java-8.0.13.jar
+Download MySQL JDBC driver for 8.x for your operating system from `https://dev.mysql.com/downloads/connector/j/`
+and place it in `/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar`
 We need to specify the location of the jdbc driver jar by **jdbc_river_library** option since Logstash plugin does not contain jdbc drivers.
 
 ## Step 3: Define Logstash Configuration
