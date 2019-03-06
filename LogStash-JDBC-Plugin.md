@@ -318,11 +318,31 @@ drwxr-xr-x.   3 logstash logstash      55 Dec  7 16:09 logstash-core-plugin-api
 
 ```
 
-### Configuration #2: schedule, tracking_column and use_column_value
+### Configuration #2: schedule, tracking_column and use_column_value on a timestamp field
 
+Instead of updating the sql_last_value field based on the scheduler timestamp, we can configure LogStash to update it based on a column in the table. With this configuration, LogStash fetches only the rows from the table where last_updated_date is greater than the value of last_updated_date of the record which was saved in the last. 
 
+Below is the sample LogStash Configuration to Stash MySQL with use_column_value 
 
-### Configuration #3:
+```
+input {
+  jdbc {
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "test"
+    jdbc_password => "rxCv3rPw#"
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    statement => "select id, student_name, student_code, type, status, grade, last_updated_date from student where last_updated_date >: sql_last_value"
+    use_column_value => true
+    tracking_column => last_updated_date
+    tracking_column_type => "timestamp"
+    last_run_metadata_path  => "/usr/share/logstash/.logstash_jdbc_lastrun_student"
+    schedule =>"* * * * * *"
+  }
+}
+
+```
+### Configuration #3: schedule, tracking_column and use_column_value on an integer field
 
 In order to incrementally update the data in the Elasticsearch, we need a column in the database such that it can be used as a reference. Since the student table has a last_updated_datetime (timestamp) column which gets updated whenever there is a change in a row, we can use that field as reference.
 
