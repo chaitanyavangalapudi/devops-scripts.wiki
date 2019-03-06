@@ -240,7 +240,7 @@ input {
 ```
 
 
-**document_id** field from Output section - Elasticsearch creates a unique id for every document in order to uniquely identify that. Since we run the configuration file again and again, it will create the same documents repeatedly. In order to prevent this, we use the document_id option. In our case, we chose **id** field from student table as our document_id of elastic index so that the plugin uses the primary key (id field) from student table as unique document id. Then Elasticsearch will not create multiple documents for the same record since it does not create documents with same document id. Then the existing one will get replaced with the newest ones. Then the newly added and changed records’ data will be present at the Elasticsearch.
+* **document_id** field from Output section - Elasticsearch creates a unique id for every document in order to uniquely identify that. Since we run the configuration file again and again, it will create the same documents repeatedly. In order to prevent this, we use the document_id option. In our case, we chose **id** field from student table as our document_id of elastic index so that the plugin uses the primary key (id field) from student table as unique document id. Then Elasticsearch will not create multiple documents for the same record since it does not create documents with same document id. Then the existing one will get replaced with the newest ones. Then the newly added and changed records’ data will be present at the Elasticsearch.
 
 * **schedule** - Input from this plugin can be scheduled to run periodically according to a specific schedule. Any valid cron job expression to run the logstash configuration repeatedly.
 
@@ -264,6 +264,8 @@ sql_last_value parameter auto gets updated according to the scheduler (In our ca
 
 
 References:
+***
+
 
 * https://www.elastic.co/guide/en/logstash/current/logstash-6-5-2.html
 * https://www.elastic.co/guide/en/logstash/current/input-plugins.html
