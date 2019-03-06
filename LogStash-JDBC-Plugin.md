@@ -206,7 +206,7 @@ input {
     jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
     jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
     # The path to the file containing the query
-    statement_filepath => "/etc/logstash/conf.d/student.sql"
+    statement => "select id, student_name, student_code, type, status, grade, last_updated_date from student where last_updated_date >: sql_last_value"
     use_column_value => true
     tracking_column => last_updated_date
     tracking_column_type => "timestamp"
@@ -230,6 +230,15 @@ input {
 **use_column_value** - When set to true, uses the defined tracking_column value as the :sql_last_value. When set to false, :sql_last_value reflects the last time the query was executed.
 
 
+In order to incrementally update the data in the Elasticsearch, we need a column in the database such that it can be used as a reference. Since the student table has a last_updated_datetime (timestamp) column which gets updated whenever there is a change in a row, we can use that field as reference.
+
+Following is an example of incrementally updating the data in the Elasticsearch using a last_updated_datetime  column.
+
+In this case, **:sql_last_value** is automatically set to 0 at first if tracking column is in integer type. The value used to calculate which rows to query. Before any query is run, this is set to Thursday, 1 January 1970, or 0 if **use_column_value** is true and** tracking_column** is set. It is updated accordingly after subsequent queries are run.
+
+sql_last_value parameter auto gets updated according to the scheduler (In our case it has been scheduled to run in every second — therefore, value of sql_last_value gets incremented by one second every time it runs).
+
+
 
 References:
 
@@ -241,3 +250,5 @@ References:
 * https://www.elastic.co/guide/en/logstash/current/codec-plugins.html
 * https://www.elastic.co/guide/en/logstash/current/output-plugins.html
 * https://discuss.elastic.co/c/logstash
+
+
