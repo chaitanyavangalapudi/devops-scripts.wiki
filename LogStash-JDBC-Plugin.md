@@ -18,6 +18,12 @@ bin/logstash-plugin install logstash-filter-mutate
 bin/logstash-plugin install logstash-output-elasticsearch
 ```
 
+* JDBC Input plugin (logstash-input-jdbc)  – Used for reading the data from SQL DB using JDBC
+* Aggregate Filter plugin (logstash-filter-aggregate) – Used for aggregating the rows from SQL DB into nested objects. 	Aggregates information from several events originating with a single task
+* Mutate filter plugin (logstash-filter-mutate) - The mutate filter allows you to perform general mutations on fields. You can rename, remove, replace, and modify fields in your events.
+* Elasticsearch output plugin (logstash-output-elasticsearch) - Stores logs in Elasticsearch
+
+
 ## Step 2: Download the MySQL library for 8.x and put it in a path accessible by Logstash
 
 Download MySQL JDBC driver for 8.x for your operating system from `https://dev.mysql.com/downloads/connector/j/`
