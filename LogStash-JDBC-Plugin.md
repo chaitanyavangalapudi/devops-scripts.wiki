@@ -179,7 +179,7 @@ Place the configuration file in the logstash’s config directory. We run the lo
 
 $ logstash -w 1 -f /etc/logstash/conf.d/student-logstash.conf
 
-Open the following URL http://localhost:9200/student-index/student/IND 
+Open the following URL[ http://localhost:9200/student-index/student/IND ]( http://localhost:9200/student-index/student/IND ) to check whether the student-index is populated with data or not
 
 OR do 
 
@@ -299,7 +299,7 @@ input {
 
 ```
 
-The purpose of sql_last_value is already described above "Predefined Parameters" section. It contains the value that is used as the reference to select data to be retrieved. It increments the time based on the schedule configuration. sql_last_value is incremented based on the scheduler (in our case it runs every second), sql_last_value is incremented by a second everytime. This value is saved to a file **.logstash_jdbc_last_run**  
+The purpose of **sql_last_value** is already described above **"Predefined Parameters"** section. It contains the value that is used as the reference to select data to be retrieved. It increments the time based on the schedule configuration. sql_last_value is incremented based on the scheduler (in our case it runs every second), sql_last_value is incremented by a second everytime. This value is saved to a file **.logstash_jdbc_last_run**  
 
 
 ```
@@ -365,17 +365,19 @@ input {
 
 ```
 
-In this case, :sql_last_value is automatically set to 0 at first (Since tracking column is in integer type).
+In this case, **:sql_last_value** is automatically set to 0 at first (Since tracking column is in integer type).
 
-## Advanced configurations with multiple inputs
+## Advanced configurations with multiple JDBC inputs
 
-If you want to pull data from multiple MySQL tables and push them to different indexes in Elastic search, parameters like input.id, type, tags can be used to distinguish the JDBC Inputs.
+If you want to pull data from multiple MySQL tables and push them to different indexes in Elastic search, parameters like input.id, type, tags are helpful to distinguish the JDBC Inputs.
 
 * id - As stated above, id field from input section/jdbc,  can be used to add unique ID to plugin configuration. Add unique id for each of the JDBC plugins
 
 * type - type field from input section can be used while applying different filters for various JDBC inputs/tables. 
 
 Sample input section with multiple JDBC Inputs is as follows:
+
+### Configuration #1 Multiple Inputs: using id, type
 
 ```
 input {
@@ -465,6 +467,7 @@ If your event (MySQL table) already has a field with name type, JDBC plugin does
 
 We can use the tags input feature in this scenario by assigning tags of our choice in input section.
 
+### Configuration #1 Multiple Inputs: using id, tags
 Complete configuration for handling student and lov_data using tags section is follows:
 
 ```
