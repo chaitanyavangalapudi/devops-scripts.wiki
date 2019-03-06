@@ -170,7 +170,7 @@ output {
 
 ```
 
-## Advanced Configurations:
+## Scheduling LogStash jobs:
 
 ### Common Configurations:
 
@@ -242,7 +242,7 @@ input {
 
 * **document_id** field from Output section - Elasticsearch creates a unique id for every document in order to uniquely identify that. Since we run the configuration file again and again, it will create the same documents repeatedly. In order to prevent this, we use the document_id option. In our case, we chose **id** field from student table as our document_id of elastic index so that the plugin uses the primary key (id field) from student table as unique document id. Then Elasticsearch will not create multiple documents for the same record since it does not create documents with same document id. Then the existing one will get replaced with the newest ones. Then the newly added and changed records’ data will be present at the Elasticsearch.
 
-* **schedule** - Input from this plugin can be scheduled to run periodically according to a specific schedule. Any valid cron job expression to run the logstash configuration repeatedly.
+* **schedule** - Input from this plugin can be scheduled to run periodically according to a specific schedule. Use any valid cron job expression to run the logstash configuration repeatedly.
 
 * **tracking_column** - The column whose value is to be tracked if use_column_value is set to true. If we don't use the tracking_column and only schedule is used,  it runs logstash with same configuration again and again using a scheduler and whole table data will be sent repeatedly — not just the changed data)
 
@@ -252,6 +252,13 @@ input {
 
 * **use_column_value** - When set to true, uses the defined tracking_column value as the :sql_last_value. When set to false, :sql_last_value reflects the last time the query was executed.
 
+There are different combinations of using scheduling with use_column_value, tracking_column, schedule.
+
+### Configuration #1:
+
+### Configuration #2:
+
+### Configuration #3:
 
 In order to incrementally update the data in the Elasticsearch, we need a column in the database such that it can be used as a reference. Since the student table has a last_updated_datetime (timestamp) column which gets updated whenever there is a change in a row, we can use that field as reference.
 
