@@ -278,7 +278,7 @@ There are different combinations of using scheduling with use_column_value, trac
 
 ### Configuration #1: schedule and tracking_column
 
-To incrementally push the data to Elasticsearch, we need to use a tracking column in the MySQL table to be used as reference. In our case we will use last_updated_date column which is a timestamp and is updated whenever there is a creation of row or update operation is performed. 
+To incrementally push the data to Elasticsearch, we need to use a tracking column in the MySQL table to be used as reference. In our case we will use last_updated_date column of student table which is a timestamp and is updated whenever there is a creation of row or update operation is performed. 
 
 Following is the sample configuration for this scenario.
 
@@ -320,7 +320,7 @@ drwxr-xr-x.   3 logstash logstash      55 Dec  7 16:09 logstash-core-plugin-api
 
 ### Configuration #2: schedule, tracking_column and use_column_value on a timestamp field
 
-Instead of updating the sql_last_value field based on the scheduler timestamp, we can configure LogStash to update it based on a column in the table. With this configuration, LogStash fetches only the rows from the table where last_updated_date is greater than the value of last_updated_date of the record which was saved in the last. 
+Instead of updating the sql_last_value field based on the scheduler timestamp, we can configure LogStash to update based on a column in the table as a reference. With this configuration, LogStash fetches only the rows from the table where last_updated_date is greater than the value of last_updated_date of the record which was saved in the last. 
 
 Below is the sample LogStash Configuration to Stash MySQL with use_column_value 
 
@@ -344,13 +344,28 @@ input {
 ```
 ### Configuration #3: schedule, tracking_column and use_column_value on an integer field
 
-In order to incrementally update the data in the Elasticsearch, we need a column in the database such that it can be used as a reference. Since the student table has a last_updated_datetime (timestamp) column which gets updated whenever there is a change in a row, we can use that field as reference.
+This configuration can be used to push only the newly added rows rather than the updated ones. Instead of the last_updated_date field, we can use id column which is an integer.
 
-Following is an example of incrementally updating the data in the Elasticsearch using a last_updated_datetime  column.
+```
+input {
+  jdbc {
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "test"
+    jdbc_password => "rxCv3rPw#"
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    statement => "select id, student_name, student_code, type, status, grade, last_updated_date from student where id >: sql_last_value"
+    use_column_value => true
+    tracking_column => id
+    tracking_column_type => "numeric"
+    last_run_metadata_path  => "/usr/share/logstash/.logstash_jdbc_lastrun_student"
+    schedule =>"* * * * * *"
+  }
+}
 
-In this case, **:sql_last_value** is automatically set to 0 at first if tracking column is in integer type. The value used to calculate which rows to query. Before any query is run, this is set to Thursday, 1 January 1970, or 0 if **use_column_value** is true and** tracking_column** is set. It is updated accordingly after subsequent queries are run.
+```
 
-sql_last_value parameter auto gets updated according to the scheduler (In our case it has been scheduled to run in every second — therefore, value of sql_last_value gets incremented by one second every time it runs).
+In this case, :sql_last_value is automatically set to 0 at first (Since tracking column is in integer type).
 
 
 
