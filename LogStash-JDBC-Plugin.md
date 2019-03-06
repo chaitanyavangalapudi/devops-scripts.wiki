@@ -173,7 +173,7 @@ output {
 
 ```
 
-### Step 5: Running the logstash process via command line
+## Step 5: Running the logstash process via command line
 
 Place the configuration file in the logstash’s config directory. We run the logstash pipeline using the following command:
 
@@ -367,7 +367,186 @@ input {
 
 In this case, :sql_last_value is automatically set to 0 at first (Since tracking column is in integer type).
 
+## Advanced configurations with multiple inputs
 
+If you want to pull data from multiple MySQL tables and push them to different indexes in Elastic search, parameters like input.id, type, tags can be used to distinguish the JDBC Inputs.
+
+* id - As stated above, id field from input section/jdbc,  can be used to add unique ID to plugin configuration. Add unique id for each of the JDBC plugins
+
+* type - type field from input section can be used while applying different filters for various JDBC inputs/tables. 
+
+Sample input section with multiple JDBC Inputs is as follows:
+
+```
+input {
+  jdbc {
+#Processor for Student data
+    id => "student_processor"
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "logstash"
+    jdbc_password => "rxv3rPw#"
+    # The path to downloaded jdbc driver
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    # The path to the file containing the query
+    statement_filepath => "/etc/logstash/conf.d/student.sql"
+    use_column_value => true
+    type => "student"
+    tracking_column => last_updated_date
+    tracking_column_type => "timestamp"
+    schedule =>"* * * * * *"
+  }
+  jdbc {
+#Processor for List of Values data
+    id => "lovdata_processor"
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "logstash"
+    jdbc_password => "rxv3rPw#"
+    # The path to downloaded jdbc driver
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    # The path to the file containing the query
+    statement_filepath => "/etc/logstash/conf.d/lov_data.sql"
+    type => "lovdata"
+    use_column_value => true
+    tracking_column => last_updated_date
+    tracking_column_type => "timestamp"
+    schedule =>"* * * * * *"
+  }
+}
+
+```
+
+You can repeat the Filter and Output section for two entities (student and lovdata) using the type parameter like below.
+
+```
+filter {
+ if [type] == "student" {
+   mutate {
+    rename => { "student_code" => "studentCode"}
+    rename => { "student_name" => "studentName"}
+    rename => { "student_category" => "studentCategory"}
+    rename => { "last_updated_date" => "lastUpdatedDate"}
+   }
+ }
+ else if [type] == "lovdata" {
+   mutate {
+    rename => { "lov_type" => "type"}
+    rename => { "lov_display_value" => "lovDisplayValue"}
+    rename => { "lov_db_value" => "lovDbValue"}
+   }
+ }
+}
+output {
+     if [type] == "student" {
+          elasticsearch {
+            document_id => "%{id}"
+            document_type => "student"
+            index => "student-index"
+            # codec => "json"
+            hosts => ["localhost:9200"]
+         }
+     }
+     else if [type] == "lovdata" {
+         elasticsearch {
+           document_id => "%{id}"
+           document_type => "lovdata"
+           index => "lovdata-index"
+          # codec => "json"
+           hosts => ["localhost:9200"]
+         }
+     }
+     stdout {codec => json_lines}
+}
+
+```
+
+If your event (MySQL table) already has a field with name type, JDBC plugin doesn't override that value causing incorrect data to be pushed into Elasticsearch.
+
+We can use the tags input feature in this scenario by assigning tags of our choice in input section.
+
+Complete configuration for handling student and lov_data using tags section is follows:
+
+```
+input {
+  jdbc {
+#Processor for Student data
+    id => "student_processor"
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "logstash"
+    jdbc_password => "rxv3rPw#"
+    # The path to downloaded jdbc driver
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    # The path to the file containing the query
+    statement_filepath => "/etc/logstash/conf.d/student.sql"
+    use_column_value => true
+    tags => ["student"]
+    tracking_column => last_updated_date
+    tracking_column_type => "timestamp"
+    schedule =>"* * * * * *"
+  }
+  jdbc {
+#Processor for List of Values data
+    id => "lovdata_processor"
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "logstash"
+    jdbc_password => "rxv3rPw#"
+    # The path to downloaded jdbc driver
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    # The path to the file containing the query
+    statement_filepath => "/etc/logstash/conf.d/lov_data.sql"
+    tags => ["lovdata"]
+    use_column_value => true
+    tracking_column => last_updated_date
+    tracking_column_type => "timestamp"
+    schedule =>"* * * * * *"
+  }
+}
+filter {
+ if "student" in [tags] {
+   mutate {
+    rename => { "student_code" => "studentCode"}
+    rename => { "student_name" => "studentName"}
+    rename => { "student_category" => "studentCategory"}
+    rename => { "last_updated_date" => "lastUpdatedDate"}
+   }
+ }
+ else if "lovdata" in [tags] {
+   mutate {
+    rename => { "lov_type" => "type"}
+    rename => { "lov_display_value" => "lovDisplayValue"}
+    rename => { "lov_db_value" => "lovDbValue"}
+   }
+ }
+}
+output {
+     if "student" in [tags] {
+          elasticsearch {
+            document_id => "%{id}"
+            document_type => "student"
+            index => "student-index"
+            # codec => "json"
+            hosts => ["localhost:9200"]
+         }
+     }
+     else if "lovdata" in [tags] {
+         elasticsearch {
+           document_id => "%{id}"
+           document_type => "lovdata"
+           index => "lovdata-index"
+          # codec => "json"
+           hosts => ["localhost:9200"]
+         }
+     }
+     stdout {codec => json_lines}
+}
+
+```
+Here we used both inputs as JDBC, output as Elasticsearch with mutate filter to rename the fields.
+We can have more complex configurations using combination of tags, type, input plugins, filter plugins and Output plugins.
+We can use complex regex during comparison, nested if/else conditions, multiple outputs for different entities.
 
 References:
 ***
@@ -380,6 +559,7 @@ References:
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-mutate.html
 * https://www.elastic.co/guide/en/logstash/current/codec-plugins.html
 * https://www.elastic.co/guide/en/logstash/current/output-plugins.html
+* https://www.elastic.co/guide/en/logstash/current/config-examples.html
 * https://discuss.elastic.co/c/logstash
 
 
