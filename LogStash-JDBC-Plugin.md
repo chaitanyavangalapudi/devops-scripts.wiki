@@ -172,6 +172,8 @@ output {
 
 ## Advanced Configurations:
 
+### Common Configurations:
+
 There are some common configuration options like id, tags, type, codec that are supported by all input plugins.
 
 * **id field** - Add a unique ID to the plugin configuration. If no ID is specified, Logstash will generate one. It is strongly recommended to set this ID in your configuration. This is particularly useful when you have two or more plugins of the same type, for example, if you have 2 jdbc inputs. Adding a named ID in this case will help in monitoring Logstash when using the monitoring APIs.
@@ -188,7 +190,28 @@ input {
 
 * **type** - Add a type field to all events handled by this input. Types are used mainly for filter activation. The type is stored as part of the event itself, so you can also use the type to search for it in Kibana. If you try to set a type on an event that already has one (for example when you send an event from a shipper to an indexer) then a new input will not override the existing type. A type set at the shipper stays with that event for its life even when sent to another Logstash server.
 
-Using scheduler/cron jobs:
+### Predefined Parameters:
+
+Some parameters are built-in and can be used from within your queries. Here is the list:
+
+**sql_last_value**
+
+The value used to calculate which rows to query. Before any query is run, this is set to Thursday, 1 January 1970, or 0 if use_column_value is true and tracking_column is set. It is updated accordingly after subsequent queries are run.
+
+Example:
+
+```
+input {
+  jdbc {
+    statement => "SELECT id, mycolumn1, mycolumn2 FROM my_table WHERE id > :sql_last_value"
+    use_column_value => true
+    tracking_column => "id"
+    # ... other configuration bits
+  }
+}
+```
+
+### Using scheduler/cron jobs:
 
 If you want to stash MySQL repeatedly based on a timestamp or some trackable column and ingest data into Elasticsearch, we can do that using tracking column & schedule parameters in input jdbc section. Parameters like use_column_value, tracking_column, last_run_metadata_path, schedule influence this behavior.
 
@@ -219,15 +242,15 @@ input {
 
 **document_id** field from Output section - Elasticsearch creates a unique id for every document in order to uniquely identify that. Since we run the configuration file again and again, it will create the same documents repeatedly. In order to prevent this, we use the document_id option. In our case, we chose **id** field from student table as our document_id of elastic index so that the plugin uses the primary key (id field) from student table as unique document id. Then Elasticsearch will not create multiple documents for the same record since it does not create documents with same document id. Then the existing one will get replaced with the newest ones. Then the newly added and changed records’ data will be present at the Elasticsearch.
 
-**schedule** - Input from this plugin can be scheduled to run periodically according to a specific schedule. Any valid cron job expression to run the logstash configuration repeatedly.
+* **schedule** - Input from this plugin can be scheduled to run periodically according to a specific schedule. Any valid cron job expression to run the logstash configuration repeatedly.
 
-**tracking_column** - The column whose value is to be tracked if use_column_value is set to true. If we don't use the tracking_column and only schedule is used,  it runs logstash with same configuration again and again using a scheduler and whole table data will be sent repeatedly — not just the changed data)
+* **tracking_column** - The column whose value is to be tracked if use_column_value is set to true. If we don't use the tracking_column and only schedule is used,  it runs logstash with same configuration again and again using a scheduler and whole table data will be sent repeatedly — not just the changed data)
 
-**tracking_column_type** - Type of tracking column. Currently only "numeric" and "timestamp" are supported. 
+* **tracking_column_type** - Type of tracking column. Currently only "numeric" and "timestamp" are supported. 
 
-**last_run_metadata_path** -  Path to file with last run time. If there is a system failure and Logstash stops running, when we start the server it will continue from the value in the **.logstash_jdbc_run** file without starting from the beginning). We can also specify a custom .logstash_jdbc_last_run file where the :sql_last_value gets saved.
+* **last_run_metadata_path** -  Path to file with last run time. If there is a system failure and Logstash stops running, when we start the server it will continue from the value in the **.logstash_jdbc_run** file without starting from the beginning). We can also specify a custom .logstash_jdbc_last_run file where the :sql_last_value gets saved.
 
-**use_column_value** - When set to true, uses the defined tracking_column value as the :sql_last_value. When set to false, :sql_last_value reflects the last time the query was executed.
+* **use_column_value** - When set to true, uses the defined tracking_column value as the :sql_last_value. When set to false, :sql_last_value reflects the last time the query was executed.
 
 
 In order to incrementally update the data in the Elasticsearch, we need a column in the database such that it can be used as a reference. Since the student table has a last_updated_datetime (timestamp) column which gets updated whenever there is a change in a row, we can use that field as reference.
