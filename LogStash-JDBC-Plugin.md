@@ -276,9 +276,51 @@ input {
 
 There are different combinations of using scheduling with use_column_value, tracking_column, schedule.
 
-### Configuration #1:
+### Configuration #1: schedule and tracking_column
 
-### Configuration #2:
+To incrementally push the data to Elasticsearch, we need to use a tracking column in the MySQL table to be used as reference. In our case we will use last_updated_date column which is a timestamp and is updated whenever there is a creation of row or update operation is performed. 
+
+Following is the sample configuration for this scenario.
+
+```
+input {
+  jdbc {
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "test"
+    jdbc_password => "rxCv3rPw#"
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    statement => "select id, student_name, student_code, type, status, grade, last_updated_date from student where last_updated_date>:sql_last_value"
+    tracking_column => last_updated_date
+    tracking_column_type => "timestamp"
+    schedule =>"* * * * * *"
+  }
+}
+
+```
+
+The purpose of sql_last_value is already described above "Predefined Parameters" section. It contains the value that is used as the reference to select data to be retrieved. It increments the time based on the schedule configuration. sql_last_value is incremented based on the scheduler (in our case it runs every second), sql_last_value is incremented by a second everytime. This value is saved to a file **.logstash_jdbc_last_run**  
+
+
+```
+[root@localhost conf.d]# ls -al /usr/share/logstash/
+total 2956
+drwxr-xr-x.  11 logstash logstash    4096 Dec 15 20:43 .
+drwxr-xr-x. 254 root     root        8192 Jan 28 21:20 ..
+drwxr-xr-x.   2 logstash logstash    4096 Dec 15 20:41 bin
+-rw-r--r--.   1 logstash logstash    2276 Nov 30 06:17 CONTRIBUTORS
+drwxrwxr-x.   4 logstash logstash      65 Dec 15 20:29 data
+drwxr-xr-x.   6 logstash logstash    4096 Dec 15 20:41 lib
+-rw-r--r--.   1 logstash logstash   13675 Nov 30 06:17 LICENSE.txt
+drwxr-xr-x.   4 logstash logstash      86 Dec  7 16:09 logstash-core
+drwxr-xr-x.   3 logstash logstash      55 Dec  7 16:09 logstash-core-plugin-api
+-rw-r--r--.   1 logstash logstash      41 Jan 10 23:14 .logstash_jdbc_last_run
+
+```
+
+### Configuration #2: schedule, tracking_column and use_column_value
+
+
 
 ### Configuration #3:
 
