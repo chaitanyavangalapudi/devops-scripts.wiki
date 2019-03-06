@@ -170,6 +170,36 @@ output {
 
 ```
 
+## Advanced Configurations:
+
+Using scheduler/cron jobs:
+
+If you want to stash MySQL repeatedly based on a timestamp or some trackable column and ingest data into Elasticsearch, we can do that using tracking column & schedule parameters in input jdbc section.
+
+Sample config is as below:
+
+```
+input {
+  jdbc {
+#Processor for Student data
+    id => "student_processor"
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "test"
+    jdbc_password => "rxCv3rPw#"
+    # The path to downloaded jdbc driver
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    # The path to the file containing the query
+    statement_filepath => "/etc/logstash/conf.d/student.sql"
+**    use_column_value => true**
+    **tracking_column => last_updated_date**
+    **tracking_column_type => "timestamp"**
+    **last_run_metadata_path  => "/usr/share/logstash/.logstash_jdbc_lastrun_student"**
+    **schedule =>"* * * * * *" **
+  }
+}
+```
+
 References:
 
 * https://www.elastic.co/guide/en/logstash/current/logstash-6-5-2.html
