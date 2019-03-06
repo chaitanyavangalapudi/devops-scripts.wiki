@@ -69,6 +69,7 @@ input {
     statement_filepath => "/etc/logstash/conf.d/ou_master.sql"
     use_column_value => true
   }
+}
 ```
 
 We will discuss about the **id** field later during Output section.
@@ -104,9 +105,68 @@ filter {
 
 ### Step 3.3 Define Output section
 
+We want to ingest data into Elasticsearch. so we will use **logstash-output-elasticsearch** plugin
+Let’s assume Elasticsearch is running locally on the port 9200.
+Sample Output configuration using this plugin is as below:
 
+```
+output {
+     elasticsearch {
+        document_id => "%{id}"
+        document_type => "student"
+        index => "student-index"
+        # codec => "json"
+        hosts => ["localhost:9200"]
+     }
+     stdout {codec => json_lines}
+}
+```
 
+**stdout is a output plugin in Logstash. It prints to the stdout of the shell running Logstash. We can use different codecs inside stdout like rubydebug, json_lines. **
+**rubydebug -  outputs event data using awesome_print library. It is used to visualise the structure of the data. We can also use the json codec in order to print event data using JSON format.**
+**json_lines - This codec will decode streamed JSON that is newline delimited. Encoding will emit a single JSON string ending in a @delimiter NOTE: Do not use this codec if your source input is line-oriented JSON, for example, redis or file inputs. Rather, use the json codec. **
 
+Step 4: Putting it all together
+
+Let’s say you want to push all the rows in the student table to Elasticsearch. student table contains id (auto increment primary key),  id, student_name, student_code, student_category, type, status, grade, last_updated_date columns. Following will be the full configuration.
+
+```
+input {
+  jdbc {
+    id => "student_processor"
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "test"
+    jdbc_password => "rxCv3rPw#"
+    # The path to downloaded jdbc driver
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    # The path to the file containing the query
+    statement_filepath => "/etc/logstash/conf.d/ou_master.sql"
+    use_column_value => true
+  }
+}
+
+filter {
+   mutate {
+    rename => { "student_code" => "studentCode"}
+    rename => { "student_name" => "studentName"}
+    rename => { "student_category" => "studentCategory"}
+    rename => { "last_updated_date" => "lastUpdatedDate"}
+   }
+}
+
+output {
+     elasticsearch {
+        document_id => "%{id}"
+        document_type => "student"
+        index => "student-index"
+        # codec => "json"
+        hosts => ["localhost:9200"]
+     }
+     stdout {codec => json_lines}
+}
+
+```
 
 References:
 
