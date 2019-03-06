@@ -52,6 +52,40 @@ output {
 
 ### Step 3.1 Define Input section
 
+Since we are using MySQL as input, we need to use JDBC Input Plugin. 
+Sample Input section using JDBC Input plugin is as shown below
+
+```
+input {
+  jdbc {
+    id => "student_processor"
+    jdbc_connection_string => "jdbc:mysql://localhost:3306/schooldb"
+    jdbc_user => "test"
+    jdbc_password => "rxCv3rPw#"
+    # The path to downloaded jdbc driver
+    jdbc_driver_library => "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar"
+    jdbc_driver_class => "Java::com.mysql.jdbc.Driver"
+    # The path to the file containing the query
+    statement_filepath => "/etc/logstash/conf.d/ou_master.sql"
+    use_column_value => true
+  }
+```
+
+We will discuss about the **id** field later during Output section.
+
+* jdbc_connection_string: Connection string is the URL and the port that runs the MySQL database server. Also provide the username and password if not specified in the connection string.
+* jdbc_driver_library: We have to specify the location of the jdbc driver library on the Linux box. In our case it is "/usr/share/logstash/lib/mysql-connector-java-8.0.13.jar" 
+* jdbc_driver_class : Class name for JDBC Driver.  "Java::com.mysql.jdbc.Driver" (deprecated) OR  "java::com.mysql.cj.jdbc.Driver"
+* statement_filepath: File containing the SQL statement to fetch data from MySQL. In our case it is "/etc/logstash/conf.d/student.sql"
+
+```
+[root@localhost conf.d]# cat /etc/logstash/conf.d/student.sql
+select id, student_name, student_code, student_category, type, status, grade, last_updated_date from student;
+```
+
+We can also use SQL statement directly like below
+
+* statement => "select id, student_name, student_code, type, status, grade, last_updated_date from student"
 
 ### Step 3.2 Define Filter section
 
