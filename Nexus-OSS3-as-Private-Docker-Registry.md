@@ -202,10 +202,12 @@ Both ports will work. This is because using port 8083 will connect directly to t
 `http://192.131.21.20:8081/repository/docker-hub-proxy/v2/library/hello-world/manifests/latest`
 
 **Important Note:**
-When you make a request using the Docker client, you need to provide a hostname and port followed by the Docker image. Docker client does not support the use of a context to specify the path to the registry like 
-`http://192.131.21.20:8081/repository/private-docker-repo/` as the namespace and image name are embedded in the URLs it uses. This is why requests to repositories on the repository manager are served on a specific and separate port from the rest of the application instead of how most other repositories serve content via a path i.e. <nexushostname>/<repositoryName>/<path to content>.
 
-This means that, we need to setup repository connectors for each repository to receive push requests (private repos) and a single repository connector for pull requests (group - all private repos + proxy repo for Docker Hub) on different ports.
+* When you make a request using the Docker client, you need to provide a hostname and port followed by the Docker image. Docker client does not support the use of a context to specify the path to the registry like 
+`http://192.131.21.20:8081/repository/private-docker-repo/` as the namespace and image name are embedded in the URLs it uses. 
+* This is why requests to repositories on the repository manager are served on a specific and separate port from the rest of the application instead of how most other repositories serve content via a path i.e. 
+ `nexushostname/repositoryName/path_to_content`.
+* We need to setup repository connectors for each repository to receive push requests (private repos) and a single repository connector for pull requests (group - all private repos + proxy repo for Docker Hub) on different ports.
 
 
 _Does not work:_
