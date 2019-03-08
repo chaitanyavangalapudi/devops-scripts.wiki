@@ -195,11 +195,11 @@ OR
 docker pull 192.131.21.20:8083/your-private-image:latest
 ```
 
-Both ports will work. This is because using port 8083 will connect directly to the hosted repo, while using port 8082 will connect to the group repo, which contains the hosted repo. You can browse the repositories created and find the pulled images at: 
+Both ports will work. This is because using port 8083 will connect directly to the hosted repo, while using port 8082 will connect to the group repo, which contains the hosted repo. You can browse the repositories created and find the pulled images at: (replace the IP and other fields in the URL accordingly)
 
-[http://192.131.21.20:8081/#browse/browse:docker-hub-proxy](http://192.131.21.20:8081/#browse/browse:docker-hub-proxy)
+`http://192.131.21.20:8081/#browse/browse:docker-hub-proxy`
 
-[hello-world image Manifest Link](http://192.131.21.20:8081/repository/docker-hub-proxy/v2/library/hello-world/manifests/latest)
+`http://192.131.21.20:8081/repository/docker-hub-proxy/v2/library/hello-world/manifests/latest`
 
 **Important Note:**
 When you make a request using the Docker client, you need to provide a hostname and port followed by the Docker image. Docker does not support the use of a context to specify the path to the repository like 
