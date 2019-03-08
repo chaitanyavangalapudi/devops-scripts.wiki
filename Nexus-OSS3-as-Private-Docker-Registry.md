@@ -93,6 +93,100 @@ Create repository will create group docker repo. You can create as many reposito
 
 # Client Configuration to use the configured Docker Repositories
 
+## Step 1: Configure Docker Daemon on your host which is client to Nexus Docker Repository
+
+To interact with your repository, the first thing is to configure the Docker daemon on your host to accept working with HTTP instead of HTTPS.
+
+How exactly to do this config depends on your operating system, so you should check dockerd documentation. On RHEL/CentOS we can do this by adding below content to `/etc/docker/daemon.json`:
+
+Let us assume your repo is http://192.131.21.20
+
+```
+{
+  "insecure-registries": [
+    "http://192.131.21.20:8082",
+    "http://192.131.21.20:8083"
+  ],
+  "disable-legacy-registry": true
+}
+```
+
+## Step 2: Configure Docker to use HTTP Proxy
+
+If your machine is behind corporate proxy, you need to configure HTTP Proxy on both Nexus OSS and your Client. You can configure HTTP Proxy on client by editing http-proxy.conf under /etc/systemd/system/docker.service.d/
+
+```
+[root@localhost /]# cat /etc/systemd/system/docker.service.d/http-proxy.conf
+[Service]
+Environment="HTTP_PROXY=http://user:password$@1792.121.3.23:8080"
+Environment="HTTPS_PROXY=http://user:password$@192.121.3.23:8080"
+Environment="NO_PROXY=localhost,127.0.0.1"
+
+```
+
+## Step 3: Restart Docker
+
+After this, restart the docker daemon on your machine by running 
+
+```
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+
+```
+
+# Using Private Docker Repo and Group repo
+
+## docker login : Login to the private Nexus Repo 
+
+Now we have to authenticate client machine to connect to the repo:
+
+```
+docker login -u admin -p admin123 192.131.21.20:8082
+docker login -u admin -p admin123 192.131.21.20:8083
+```
+
+This will create an entry in ~/.docker/config.json in your home directory:
+
+{
+	"auths": {
+		"192.131.21.20:8082": {
+			"auth": "YWRtaW46YWRtaW4xMjM="
+		},
+		"192.131.21.20:8083": {
+			"auth": "YWRtaW46YWRtaW4xMjM="
+		}
+}
+
+It is preferred to create different user for deployment which doesn't have full administrative privileges, just deployment privileges and use that for pull and push operations on these repos.
+
+## docker pull and push 
+
+After login, To pull images from your repo, use (notice port 8082 being used) your group repo:
+
+```
+docker pull 192.131.21.20:8082/hello-world
+docker pull 192.131.21.20:8082/your-private-image
+```
+
+You can pull both your Private images and public images from Docker Hub using your Group repo with port **8082**. You can pull only your private images from private repo hosted at port **8083**.
+
+To push your private images to private docker repo, you have to tag the image with a tag that points to the private repo hosted on port 8083.
+
+docker tag your-private-image:1 192.131.21.20:8083/your-private-image:1
+docker push 192.131.21.20:8083/your-private-image:1
+
+To pull your private images from the repo, you can use:
+
+```
+docker pull 192.131.21.20:8082/your-private-image
+
+OR
+
+docker pull 192.131.21.20:8083/your-private-image
+```
+
+Both ports will work. This is because using port 8083 will connect directly to the hosted repo, while using port 8082 will connect to the group repo, which contains the hosted repo.
+
 References:
 
 ***
