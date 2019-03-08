@@ -75,6 +75,7 @@ Navigate to
 
 Select **Type** as "**File**", Enter a name of your choice - **docker-group-repo**  and create Blob Store. This will ensure that data for every repository will be in a different folder and organized properly.
 
+## Step # 3.2 Create docker group repository as conglomeration of previously created repos
 
 Navigate to 
 
