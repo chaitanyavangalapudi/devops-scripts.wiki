@@ -1,17 +1,17 @@
-When your application is dockerized, you need to host a private docker registry for your internal docker images.
-You can pull and run Docker image of **registry** using docker-compose or you can use the private registry provided by **GitLab**.
+When your application services are **dockerized**, you need to host a private docker registry for your internal docker images. You can pull and run Docker image of **registry** using docker-compose or you can use the private registry provided by **GitLab**.
 
-In this article we will discuss how we can configure Nexus OSS3 as Private Docker Registry. We assume that Nexus OSS3 is already installed, up and running. We are going to discuss about exposing the URLs via HTTP Only.
+In this article we will discuss how we can configure Nexus OSS3 as Private Docker Registry. We assume that **Nexus OSS3** is already installed, up and running. We are going to discuss about exposing the URLs via **HTTP** Only.
 
 Before performing below operations, login to Nexus3 UI as Administrator. If you are using corporate network with proxy, make sure to configure proxy in Nexus so that the public images can be pulled through proxy docker hub without causing issues by navigating to 
 
 `Server Administration and Configuration >> System >> HTTP`
 
-and enter HTTP Proxy and HTTPS Proxy. If UserName/Password are required for proxy authentication, enter those details as well.
+and enter **HTTP Proxy and HTTPS Proxy**. If UserName/Password are required for proxy authentication, enter those details as well.
 
-**Important to notice:** The Docker repository requires 2 different ports. We are going to use 8082 for pull from the proxy repository and 8083 for pull and push to the private repository.
+**Note:** The Docker repository requires 2 different ports. We are going to use **8082 - for group repo** for pull from the proxy repository and **8083 - for private repo** for pull and push to the private repository.
 
 # Step #1 create a private (hosted) repository for our private images
+
 ## Step # 1.1 Create Blob for private docker repository
 Navigate to 
 
@@ -93,17 +93,17 @@ Select "**docker(group)**" from the Options listed in the page.
 * Select - Under Blob Store >> **docker-group-repo** - Previously created Blob Store for proxy
 * Under Group >> Member Repositories >> add previously created repositories namely  **private-docker-repo, docker-hub-proxy**
 
-Create repository will create group docker repo. You can create as many repositories as you need and group them all in the group repo. This step is actually optional to use Nexus 3 as a Docker repository, because we can stick to pulling and pushing to the proxy and hosted repositories.
+Create repository will create group docker repo. You can create as many repositories as you need and group them all in the group repo. This step is actually optional to use Nexus 3 as a Docker repository, because we can stick to pulling and pushing to the proxy and hosted repositories, but group repository will make things easy to pull both private and public images.
 
 # Client Configuration to use the configured Docker Repositories
 
 ## Step 1: Configure Docker Daemon on your host which is client to Nexus Docker Repository
 
-To interact with your repository, the first thing is to configure the Docker daemon on your host to accept working with HTTP instead of HTTPS.
+To interact with your repository, the first thing is to configure the Docker daemon on your host to accept working with **HTTP** instead of **HTTPS**.
 
-How exactly to do this config depends on your operating system, so you should check dockerd documentation. On RHEL/CentOS we can do this by adding below content to `/etc/docker/daemon.json`:
+How exactly to do this config depends on your operating system, so you should check **dockerd **documentation. On RHEL/CentOS we can do this by adding below content to `/etc/docker/daemon.json`:
 
-Let us assume your repo is http://192.131.21.20
+Let us assume your repo is **http://192.131.21.20**
 
 ```
 {
@@ -117,7 +117,7 @@ Let us assume your repo is http://192.131.21.20
 
 ## Step 2: Configure Docker to use HTTP Proxy
 
-If your machine is behind corporate proxy, you need to configure HTTP Proxy on both Nexus OSS and your Client. You can configure HTTP Proxy on client by editing http-proxy.conf under /etc/systemd/system/docker.service.d/
+If your machine is behind corporate proxy, you need to configure **HTTP Proxy** on both Nexus OSS and your Client. You can configure **HTTP** Proxy on client by editing **http-proxy.conf** under `/etc/systemd/system/docker.service.d/`
 
 ```
 [root@localhost /]# cat /etc/systemd/system/docker.service.d/http-proxy.conf
@@ -149,7 +149,7 @@ docker login -u admin -p admin123 192.131.21.20:8082
 docker login -u admin -p admin123 192.131.21.20:8083
 ```
 
-This will create an entry in ~/.docker/config.json in your home directory:
+This will create an entry in `~/.docker/config.json` in your home directory:
 
 ```
 {
@@ -197,7 +197,8 @@ docker pull 192.131.21.20:8083/your-private-image:latest
 
 Both ports will work. This is because using port 8083 will connect directly to the hosted repo, while using port 8082 will connect to the group repo, which contains the hosted repo. You can browse the repositories created and find the pulled images. 
 
-When you make a request using the Docker client, you need to provide a hostname and port followed by the Docker image. Docker does not support the use of a context to specify the path to the repository like `http://192.131.21.20:8081/repository/private-docker-repo/`. 
+When you make a request using the Docker client, you need to provide a hostname and port followed by the Docker image. Docker does not support the use of a context to specify the path to the repository like 
+`http://192.131.21.20:8081/repository/private-docker-repo/`. 
 
 _Does not work:_
 
