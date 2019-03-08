@@ -30,7 +30,7 @@ Navigate to
 Select "**docker(hosted)**" from the Options listed in the page.
 
 * Enter Name as "**private-docker-repo**"
-* Select **Online **
+* Select **Online**
 * Under Repository Connectors, enter HTTP port as **8083**
 * Select - Under Docker Registry API Support >>  Enable Docker V1 API 
 * Select - Under Blob Store >> **private-docker-registry** - Previously created Blob Store
@@ -59,7 +59,7 @@ Navigate to
 Select "**docker(proxy)**" from the Options listed in the page.
 
 * Enter Name as "**docker-hub-proxy**"
-* Select **Online **
+* Select **Online**
 * Under Proxy >> Remote Storage >> Enter official docker Hub Repository  which is "**https://registry-1.docker.io/**"
 * Select  Under Proxy >> Docker Index >> "Use Docker Hub"
 * Select "Auto Blocking Enabled" 
@@ -88,7 +88,7 @@ Navigate to
 Select "**docker(group)**" from the Options listed in the page.
 
 * Enter Name as "**docker-group-repo**"
-* Select **Online **
+* Select **Online**
 * Under Repository Connectors, enter HTTP port as **8082**
 * Select - Under Blob Store >> **docker-group-repo** - Previously created Blob Store for proxy
 * Under Group >> Member Repositories >> add previously created repositories namely  **private-docker-repo, docker-hub-proxy**
