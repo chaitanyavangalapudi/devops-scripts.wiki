@@ -188,16 +188,41 @@ docker push 192.131.21.20:8083/your-private-image:1
 To pull your private images from the repo, you can use:
 
 ```
-docker pull 192.131.21.20:8082/your-private-image
+docker pull 192.131.21.20:8082/your-private-image:latest
 
 OR
 
-docker pull 192.131.21.20:8083/your-private-image
+docker pull 192.131.21.20:8083/your-private-image:latest
 ```
 
-Both ports will work. This is because using port 8083 will connect directly to the hosted repo, while using port 8082 will connect to the group repo, which contains the hosted repo.
+Both ports will work. This is because using port 8083 will connect directly to the hosted repo, while using port 8082 will connect to the group repo, which contains the hosted repo. You can browse the repositories created and find the pulled images. 
+
+When you make a request using the Docker client, you need to provide a hostname and port followed by the Docker image. Docker does not support the use of a context to specify the path to the repository like `http://192.131.21.20:8081/repository/private-docker-repo/`. 
+
+_Does not work:_
+
+```
+docker pull 192.131.21.20:8081/repository/private-docker-repo/hello-world:latest
+```
+
+**Does work:**
+
+```
+docker pull 192.131.21.20:8083/hello-world:latest
+docker pull 192.131.21.20:8082/hello-world:latest
+```
+Since we cannot include the repository name in the Docker client request, we use a Repository Connector to assign a port to the Docker repository which can be used in Docker client commands. The Repository Connector is found in the settings for each docker repository.
 
 References:
 
 ***
 * https://blog.sonatype.com/using-nexus-3-as-your-repository-part-3-docker-images
+* https://help.sonatype.com/repomanager3/private-registry-for-docker/ssl-and-repository-connector-configuration
+* https://docs.docker.com/registry/insecure/
+* https://docs.docker.com/engine/reference/commandline/pull/
+* https://support.sonatype.com/hc/en-us/articles/115013153887-Docker-Repository-Configuration-and-Client-Connection
+* https://help.sonatype.com/repomanager3/private-registry-for-docker/proxy-repository-for-docker
+* https://help.sonatype.com/repomanager3/private-registry-for-docker/pulling-images
+* https://help.sonatype.com/learning/repository-manager-3/first-time-installation-and-setup/lesson-2%3A-proxy-and-hosted-maven-repositories
+* https://help.sonatype.com/repomanager3/configuration/system-configuration#SystemConfiguration-HTTPandHTTPSRequestandProxySettings
+
