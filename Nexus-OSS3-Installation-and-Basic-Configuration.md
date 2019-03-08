@@ -97,9 +97,9 @@ cat /opt/nexus/bin/nexus.rc
 run_as_user="nexus"
 ``
 
-## Step #7 Configure Nexus VM Options by editing /opt/nexus/bin/nexus.vmoptions
+## Step #7 Configure Nexus VM Options
 
-Edit -Xms, -Xmx, --XX:MaxDirectMemorySize properties based on your Memory (Physical RAM) based on the chart discussed above in **System Requirements** Section
+Edit -Xms, -Xmx, --XX:MaxDirectMemorySize properties based on your Memory (Physical RAM) based on the chart discussed above in **System Requirements** Section by Editing /opt/nexus/bin/nexus.vmoptions
 
 ```
 -Xms4G
