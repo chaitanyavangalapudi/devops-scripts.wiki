@@ -3,7 +3,11 @@ You can pull and run Docker image of **registry** using docker-compose or you ca
 
 In this article we will discuss how we can configure Nexus OSS3 as Private Docker Registry. We assume that Nexus OSS3 is already installed, up and running. We are going to discuss about exposing the URLs via HTTP Only.
 
-Before performing below operations, login to Nexus3 UI as Administrator.
+Before performing below operations, login to Nexus3 UI as Administrator. If you are using corporate network with proxy, make sure to configure proxy in Nexus so that the public images can be pulled through proxy docker hub without causing issues by navigating to 
+
+`Server Administration and Configuration >> System >> HTTP`
+
+and enter HTTP Proxy and HTTPS Proxy. If UserName/Password are required for proxy authentication, enter those details as well.
 
 **Important to notice:** The Docker repository requires 2 different ports. We are going to use 8082 for pull from the proxy repository and 8083 for pull and push to the private repository.
 
@@ -147,6 +151,7 @@ docker login -u admin -p admin123 192.131.21.20:8083
 
 This will create an entry in ~/.docker/config.json in your home directory:
 
+```
 {
 	"auths": {
 		"192.131.21.20:8082": {
@@ -156,6 +161,7 @@ This will create an entry in ~/.docker/config.json in your home directory:
 			"auth": "YWRtaW46YWRtaW4xMjM="
 		}
 }
+```
 
 It is preferred to create different user for deployment which doesn't have full administrative privileges, just deployment privileges and use that for pull and push operations on these repos.
 
@@ -165,6 +171,7 @@ After login, To pull images from your repo, use (notice port 8082 being used) yo
 
 ```
 docker pull 192.131.21.20:8082/hello-world
+
 docker pull 192.131.21.20:8082/your-private-image
 ```
 
@@ -172,8 +179,11 @@ You can pull both your Private images and public images from Docker Hub using yo
 
 To push your private images to private docker repo, you have to tag the image with a tag that points to the private repo hosted on port 8083.
 
+```
 docker tag your-private-image:1 192.131.21.20:8083/your-private-image:1
+
 docker push 192.131.21.20:8083/your-private-image:1
+```
 
 To pull your private images from the repo, you can use:
 
