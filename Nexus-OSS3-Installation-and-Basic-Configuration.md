@@ -95,7 +95,7 @@ This change will only take effect the next time the nexus process user opens a n
 ```
 cat /opt/nexus/bin/nexus.rc
 run_as_user="nexus"
-``
+```
 
 ## Step #7 Configure Nexus VM Options
 
