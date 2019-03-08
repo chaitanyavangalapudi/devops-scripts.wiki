@@ -134,6 +134,7 @@ Start Nexus process using below commands.
 ```
 chkconfig --add nexus
 chkconfig --levels 345 nexus on
+systemctl enable nexus
 service nexus start
 ```
 
@@ -173,8 +174,21 @@ If fire-wall process is running on your Nexus host, enable port 8081 by running
 ```
 firewall-cmd --zone=public --permanent --add-port=8081/tcp
 firewall-cmd --reload
-
 ```
+
+You can access nexus at http://<nexus-ip>:8081/
+
+**References:**
+
+* https://help.sonatype.com/repomanager3
+* https://help.sonatype.com/repomanager3/system-requirements
+* https://www.sonatype.com/download-oss-sonatype
+* https://help.sonatype.com/repomanager2/installing-and-running/configuring-nexus-repository-manager-as-a-service
+* https://help.sonatype.com/repomanager3/configuration
+* https://devopscube.com/how-to-install-latest-sonatype-nexus-3-on-linux/
+* https://help.sonatype.com/repomanager3/installation/configuring-the-runtime-environment
+* https://drmanalo.github.io/blog/2017/installing-nexus-centos7.html
+
 
 ***
 
