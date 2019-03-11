@@ -2,9 +2,9 @@
 
 ***
 
-References:
+**References:**
 
-Debezium:
+### Debezium:
 
 * https://debezium.io/docs/install/
 * https://debezium.io/docs/configuration/avro/
@@ -13,5 +13,6 @@ Debezium:
 * https://debezium.io/docs/connectors/mysql/
 * https://debezium.io/docs/faq/
 
-Kafka-Connect:
-https://kafka.apache.org/documentation.html#connect_transforms
+### Kafka-Connect:
+
+* https://kafka.apache.org/documentation.html#connect_transforms
