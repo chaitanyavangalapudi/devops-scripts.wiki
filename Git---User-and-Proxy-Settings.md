@@ -112,6 +112,7 @@ Paste below content to .gitconfig:
 **References:**
 
 * https://www.w3schools.com/tags/ref_urlencode.asp
+* https://confluence.atlassian.com/bitbucketserver/permanently-authenticating-with-git-repositories-776639846.html
 * https://stackoverflow.com/questions/783811/getting-git-to-work-with-a-proxy-server
 * https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
 * https://git-scm.com/docs/git-config
