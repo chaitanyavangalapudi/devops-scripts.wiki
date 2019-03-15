@@ -18,6 +18,11 @@ export https_proxy="http://myuser:p%40s%23w%3AE@proxyhost:8080"
 
 ```
 
+# Proxy settings using profile
+
+You can add above statements to `.bashrc` or `.bash_profile` file in your home directory (~/.bashrc). If you want it to be global for all users, you can add it to `/etc/profile`
+
+
 ***
 
 **References:**
