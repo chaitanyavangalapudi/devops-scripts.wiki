@@ -118,3 +118,4 @@ Paste below content to .gitconfig:
 * https://git-scm.com/docs/git-config
 * https://stackoverflow.com/questions/6565357/git-push-requires-username-and-password
 * https://stackoverflow.com/questions/11403407/git-asks-for-username-every-time-i-push
+* https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage
