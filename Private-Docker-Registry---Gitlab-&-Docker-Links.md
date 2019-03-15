@@ -4,6 +4,7 @@ We can host Private Docker Registry using **Gitlab** or using docker **registry*
 
 ***
 
+* https://docs.gitlab.com/ee/administration/container_registry.html
 * https://dev.to/zaptic/how-to-gitlab-and-docker-registry-2moh
 * https://www.digitalocean.com/community/tutorials/how-to-build-docker-images-and-host-a-docker-image-repository-with-gitlab
 * https://linuxhint.com/gitlab_container_registry_setup/
