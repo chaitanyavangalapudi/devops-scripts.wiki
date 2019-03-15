@@ -31,7 +31,9 @@ Destdir  file1.txt  file2.txt
 
 ```
 
-References:
+***
+
+**References:**
 
 * https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html
 * https://stackoverflow.com/questions/670460/move-all-files-except-one
