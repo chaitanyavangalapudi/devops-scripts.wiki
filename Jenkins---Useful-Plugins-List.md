@@ -38,3 +38,10 @@
 * Violation Comments to GitLab Plugin - Finds violations reported by code analyzers and comments GitLab merge requests with them.
 * Violations plugin - This plugin does reports on checkstyle, csslint, pmd, cpd, fxcop, pylint, jcReport, findbugs, and perlcritic violations.
 * Workspace Cleanup Plugin - This plugin deletes the project workspace when invoked.
+
+
+***
+
+**References:**
+
+* https://updates.jenkins-ci.org/download/plugins/
