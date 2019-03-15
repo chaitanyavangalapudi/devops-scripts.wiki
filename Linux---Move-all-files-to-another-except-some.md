@@ -38,3 +38,4 @@ Destdir  file1.txt  file2.txt
 * https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html
 * https://stackoverflow.com/questions/670460/move-all-files-except-one
 * https://stackoverflow.com/questions/31596677/why-extglob-except-breaking-except-condition/31597198#31597198
+* https://askubuntu.com/questions/986635/how-to-exclude-a-folder-when-using-the-mv-command
