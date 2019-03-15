@@ -73,12 +73,11 @@ Finally, to check the currently set proxy:
 
 `git config --global --get http.proxy`
 
-**Note:** In case your password contains any special characters like @, you can replace it by using ascii character.
-Suppose your password is **passwd@123**  , you can use 
+**Note:** In case your password contains any special characters like @, you can replace it by using corresponding ascii character. Suppose your password is **passwd@123**  , you can use **passwd%40123**
 
 ```
-@  - %40
-$ - %24
+@  - %40  - passwd%40123
+$ - %24   - passwd%24123
 ```
 * **Spaces** in the proxy passwordd should be encoded as "+". eg "My Password" should be entered as "My+Password".
 
