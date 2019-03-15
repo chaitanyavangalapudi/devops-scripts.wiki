@@ -178,11 +178,14 @@ The "Publish Over SSH plugin" opens SFTP connection to remote host using **exec*
 * Fix your startup scripts to set the PATH the same for both interactive and non-interactive sessions.
 * You can use an ~/.ssh/environment file to set your HOME and PATH variables.
 
-Since the plugin connects to remote host using SFTP, some of the commands can't be run directly other than those supported by sftp directly when you type help. In order to run the commands in shell mode via SFTP, you need to add "!" before the command. 
+Since the plugin connects to remote host using SFTP, some of the commands can't be run directly other than those supported by sftp directly when you type help. In order to run the commands in shell mode via SFTP, you need to add "!" before the command. This will execute the commands in our local shell from where we are doing sftp, not on the remote shell.
 
 Try below commands manually to check this like below:
 
 ```
+!command                           Execute 'command' in local shell
+!                                  Escape to local shell
+
 [root@localhost ~]# sftp test@remotehost
 test@remotehost's password:
 Connected to remotehost.
@@ -247,6 +250,8 @@ stage('Deploy') {
       }
 
 ```
+
+All the commands executed here starting with "!" are executed on the localhost shell. For more advanced configuration and execute other commands, use SSH Steps plugin, which we will discuss in another thread.
 
 ### References:
 
