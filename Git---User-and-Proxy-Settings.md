@@ -73,7 +73,7 @@ Finally, to check the currently set proxy:
 
 `git config --global --get http.proxy`
 
-**Note: ** In case your password contains any special characters like @, you can replace it by using ascii character.
+**Note:** In case your password contains any special characters like @, you can replace it by using ascii character.
 Suppose your password is **passwd@123**  , you can use 
 
 ```
