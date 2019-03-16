@@ -132,6 +132,14 @@ Let us discuss this in depth by taking below code snippet as an example
                      passphraseVariable: 'PASSPHRASE',
                      usernameVariable: 'USERNAME')]) {
 
+     // use date for tag
+     def tag = new Date().format("yyyyMMddHHmm")
+
+     sh 'echo UserName=$USERNAME PassPhrase=$PASSPHRASE'
+     sh 'echo UserName=${USERNAME} PassPhrase=${PASSPHRASE} TAG:${tag}'
+     sh 'echo UserName=${env.USERNAME} PassPhrase=${env.PASSPHRASE}'
+     println(env.USERNAME)
+     sh "echo 'UserName=$USERNAME \n PassPhrase=$PASSPHRASE \n\n'"
  }
 ```
 
