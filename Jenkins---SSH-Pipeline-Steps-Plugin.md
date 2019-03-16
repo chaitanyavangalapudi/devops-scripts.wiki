@@ -220,7 +220,7 @@ pipeline {
 }
 ```
 
-* Note:
+**Note:**
 * It is observed that when you run "cd /app/abcd/xyz", the plugin doesn't change to the directory on your remote machine. So it is advisable to use the absolute paths on the remote machine.
 * If you don't want your build to fail when there is a failure on a command you can either add **"|| true"** to your command OR set **failOnError: 'false'**
 * If your fileName has any special characters like -, since Linux treats it as special character for options, we need to escape it by adding \ before that. If you use scripted pipeline with groovy, you need to use three slashes (\\\) in place of single slash to escape -. 
