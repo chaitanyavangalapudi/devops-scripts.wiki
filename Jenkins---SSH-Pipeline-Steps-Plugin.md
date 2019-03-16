@@ -56,6 +56,22 @@ Goto `Credentials >> Add Credentials >> SSH Username with private key` on Jenkin
 
 **Note**: **SSH Credentials Plugin** no longer supports SSH credentials from files on the Jenkins master file system, neither user-specified file paths nor ~/.ssh. Existing SSH credentials of these kinds are migrated to "directly entered" SSH credentials. Refer link [https://jenkins.io/security/advisory/2018-06-25/#SECURITY-440](https://jenkins.io/security/advisory/2018-06-25/#SECURITY-440) for more details.
 
+# Step#5  Configure SSH Server on Jenkins UI
+
+Go to `Manage Jenkins >> Configure System >> SSH Servers` and Add Remote server details
+
+* Name - deploy.mycompany.com
+* HostName - deploy.mycompany.com
+* UserName - **deployment**
+* Remote Directory - /
+
+Under "**Advanced**" Configuration Enter below information
+
+Select **Use password authentication, or use a different key**
+
+* Enter Passphrase / Password:  **passphrase2019**
+* Key - Paste the contents of Jenkins **Private key** (/home/Jenkins/.ssh/jenkins-privatekey-rsa) into the Text Area
+
 
 
 ***
