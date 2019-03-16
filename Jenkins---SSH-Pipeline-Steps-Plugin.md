@@ -48,11 +48,11 @@ chmod 600 ~/.ssh/authorized_keys
 Goto `Credentials >> Add Credentials >> SSH Username with private key` on Jenkins UI and add below configuration
 
 * Select Scope as **Global** - so that this can be used by jobs
-* Enter ID - **JenkinsDeploymentKey**
-* Description - Deployment Private Key for Jenkins User
+* Enter ID - **JenkinsDeploymentKeyCred**
+* Description - Deployment Private Key Credentials for Jenkins User
 * Username - **Jenkins**
 * Private Key - Enter Directly - Copy paste the contents of Jenkins **Private key** (/home/Jenkins/.ssh/jenkins-privatekey-rsa) into the Text Area
-* Passphrase - Enter **passphrase2019**
+* Passphrase - Enter **passphrase2019** that you used earlier while creating the SSH key pair
 
 **Note**: **SSH Credentials Plugin** no longer supports SSH credentials from files on the Jenkins master file system, neither user-specified file paths nor ~/.ssh. Existing SSH credentials of these kinds are migrated to "directly entered" SSH credentials. Refer link [https://jenkins.io/security/advisory/2018-06-25/#SECURITY-440](https://jenkins.io/security/advisory/2018-06-25/#SECURITY-440) for more details.
 
@@ -94,7 +94,7 @@ Warning: if the master or slave node has multiple executors, any other build run
 * passphraseVariable (optional): Name of an environment variable to be set to the password during the build. (optional)
 * usernameVariable (optional): Name of an environment variable to be set to the username during the build. (optional)
 
-Sample Jenkins Declarative Pipeline using this Credentials Binding plugin is
+Sample Skeleton Jenkins Declarative Pipeline using this Credentials Binding plugin:
 
 ```
 pipeline {
@@ -123,6 +123,23 @@ pipeline {
     }
 }
 ```
+
+Let us discuss this in depth by taking below code snippet as an example
+
+```
+ withCredentials([sshUserPrivateKey(credentialsId: 'JenkinsDeploymentKeyCred',
+                     keyFileVariable: 'JenkinsPrivateKey',
+                     passphraseVariable: 'PASSPHRASE',
+                     usernameVariable: 'USERNAME')]) {
+
+ }
+```
+
+In this case, We need to use the **JenkinsDeploymentKeyCred** credential that we created in Jenkins UI which is of type "**SSH Username with private key**" as **credentialsId**. This will automatically bind the fields which are part of the credentials to variables that can be accessed in our pipeline steps. In our case
+
+* Private key for server is stored in Jenkins with credential id ‘JenkinsPrivateKeyCred’ and can be accessible via variable ‘JenkinsPrivateKey’
+* Passphrase that we entered (**passphrase2019**) is accessible via ‘PASSPHRASE’
+* UserName is accessible via ‘USERNAME’
 
 ***
 
