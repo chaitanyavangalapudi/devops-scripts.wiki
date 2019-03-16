@@ -74,7 +74,55 @@ Select **Use password authentication, or use a different key**
 
 # Using SSH Pipeline Steps Plugin in Jenkins Declarative Pipeline
 
+Step #1 Discussion about Credentials Binding Plugin
 
+As discussed in [https://jenkins.io/doc/pipeline/steps/credentials-binding/](https://jenkins.io/doc/pipeline/steps/credentials-binding/) , this plugin supports various types of Credentials like usernameColonPassword, sshUserPrivateKey, string, AmazonWebServicesCredentialsBinding etc and it allows various kinds of credentials (secrets) to be used in idiosyncratic ways. Each binding will define an environment variable active within the scope of the step. You can then use them directly from any other steps that expect environment variables to be set.
+
+**Note:**
+* The credentials will only be visible within the block passed to withCredentials, not outside of that.
+* There is no way to make the credentials globally available without switching to Scripted Pipeline. With Scripted, you can wrap your entire job in withCredentials. This is not possible with Declarative.
+
+In our case, we will concentrate on **sshUserPrivateKey** type of credential.
+
+Step #2 Discussion about sshUserPrivateKey Credentials
+
+Copies the SSH key file given in the credentials to a temporary location, then sets a variable to that location. (The file is deleted when the build completes.) Also optionally sets variables for the SSH key's username and passphrase.
+Warning: if the master or slave node has multiple executors, any other build running concurrently on the same node will be able to read the contents of this file.
+
+* keyFileVariable: Name of an environment variable to be set to the temporary path of the SSH key file during the build.
+* credentialsId: Credentials of an appropriate type to be set to the variable.
+* passphraseVariable (optional): Name of an environment variable to be set to the password during the build. (optional)
+* usernameVariable (optional): Name of an environment variable to be set to the username during the build. (optional)
+
+Sample Jenkins Declarative Pipeline using this Credentials Binding plugin is
+
+```
+pipeline {
+    agent {
+        // define agent details
+    }
+    stages {
+        stage('SSH Stage 1') {
+            steps {
+                withCredentials(bindings: [sshUserPrivateKey(credentialsId: 'JenkinsPrivateKey1',
+                                                             keyFileVariable: 'SSH_KEY_FOR_DEPLOYMENT')]) {
+                  // 
+                }
+                withCredentials(bindings: [certificate(credentialsId: 'JenkinsPrivateKey2',
+                                                       keystoreVariable: 'CERTIFICATE_FOR_REMOTE', \
+                                                       passwordVariable: 'XYZ-CERTIFICATE-PASSWORD')]) {
+                  // 
+                }
+            }
+        }
+        stage('Stage 2') {
+            steps {
+                // 
+            }
+        }
+    }
+}
+```
 
 ***
 
