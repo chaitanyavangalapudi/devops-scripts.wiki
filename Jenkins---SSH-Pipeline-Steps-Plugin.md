@@ -179,6 +179,52 @@ _Common Options:_
 **remote** variable which represents the Host config to run the command on is Mandatory for all these operations.
 **failOnError** option is also common across operations, with default value "true", If this is false, no job failure would occur though there is an error while running the command.
 
+Sample Jenkins declarative pipeline using these operations is:
+
+```
+pipeline {
+    agent any
+    environment {
+        DIST_ARCHIVE_VAR="dist.${JOB_NAME}-${BUILD_ID}.tar.gz"
+    }
+    stage('Deploy Using SSH Steps') {
+      steps {
+       script {
+          def remote = [:]
+          remote.name = "deployment.host.com"
+          remote.host = "deployment.host.com"
+          remote.allowAnyHosts = true
+
+          def fileName = "${DIST_ARCHIVE_VAR}"
+          def fileNameReplaced = fileN.replaceAll(/\-/,'\\\\-')
+          echo fileName
+          echo fileNameReplaced
+          def command1 = "mv !(${fileName}|backup_dir) backup_dir || true"
+          def command2 = "mv /app/dist/*.gz /app/dist/backup_dir || true"
+
+          withCredentials([sshUserPrivateKey(credentialsId: 'JenkinsPrivateKey', 
+                    keyFileVariable: 'JENKINS_PRIVATE_KEY', passphraseVariable: 'PASSPHRASE',
+                    usernameVariable: 'USERNAME')]) {
+             remote.user = USERNAME
+             remote.passphrase = PASSPHRASE
+             remote.identityFile = JENKINS_PRIVATE_KEY
+             sshCommand remote: remote, command: 'mkdir -p /app/test/backup', failOnError: 'true'
+             sshPut remote: remote, from: fileName, into: '/app/test/temp'
+             sshCommand remote: remote, command: '/usr/sbin/fuser -k 9999/tcp || true', failOnError: 'true'
+             sshCommand remote: remote, command: command2, failOnError: 'true'
+             sshCommand remote: remote, command: command1, failOnError: 'true'
+          }
+       }
+     }
+   }
+}
+```
+
+* Note:
+
+It is observed that when you run "cd /app/abcd/xyz", the plugin doesn't change to the directory on your remote machine. So it is advisable to use the absolute paths on the remote machine.
+If your fileName has any special characters like -, since Linux treats it as special character for options, we need to escape it by adding \ before that. If you use scripted pipeline with groovy, you need to use three slashes (\\\) in place of single slash to escape -. 
+
 
 ***
 
@@ -194,3 +240,5 @@ References:
 * https://github.com/jenkinsci/ssh-steps-plugin#withcredentials
 * https://engineering.cerner.com/blog/ssh-steps-for-jenkins-pipeline/
 * https://linuxtechlab.com/how-to-easily-add-ssh-credentials-on-jenkins-server/
+* https://www.regular-expressions.info/replacecharacters.html
+* https://unix.stackexchange.com/questions/281555/move-files-with-special-characters-to-new-directory
