@@ -196,7 +196,7 @@ pipeline {
           remote.allowAnyHosts = true
 
           def fileName = "${DIST_ARCHIVE_VAR}"
-          def fileNameReplaced = fileN.replaceAll(/\-/,'\\\\-')
+          def fileNameReplaced = fileName.replaceAll(/\-/,'\\\\-')
           echo fileName
           echo fileNameReplaced
           def command1 = "mv !(${fileName}|backup_dir) backup_dir || true"
@@ -221,10 +221,18 @@ pipeline {
 ```
 
 * Note:
+* It is observed that when you run "cd /app/abcd/xyz", the plugin doesn't change to the directory on your remote machine. So it is advisable to use the absolute paths on the remote machine.
+* If you don't want your build to fail when there is a failure on a command you can either add **"|| true"** to your command OR set **failOnError: 'false'**
+* If your fileName has any special characters like -, since Linux treats it as special character for options, we need to escape it by adding \ before that. If you use scripted pipeline with groovy, you need to use three slashes (\\\) in place of single slash to escape -. 
+* Since - has special meaning for a regexp, and it is easily overseen that the first argument to this method call is a string representing a regexp. - is used to represent range ([0-9]), therefore you have to escape it. So the  right text should be 
 
-It is observed that when you run "cd /app/abcd/xyz", the plugin doesn't change to the directory on your remote machine. So it is advisable to use the absolute paths on the remote machine.
-If your fileName has any special characters like -, since Linux treats it as special character for options, we need to escape it by adding \ before that. If you use scripted pipeline with groovy, you need to use three slashes (\\\) in place of single slash to escape -. 
+`myText.replaceAll('\\-',replace); `
 
+or 
+
+`myText.replaceAll("\\\-",replace); `
+
+(three \ because you have to escape the $ in Groovy too, to avoid it becomming a GString) 
 
 ***
 
@@ -242,3 +250,4 @@ References:
 * https://linuxtechlab.com/how-to-easily-add-ssh-credentials-on-jenkins-server/
 * https://www.regular-expressions.info/replacecharacters.html
 * https://unix.stackexchange.com/questions/281555/move-files-with-special-characters-to-new-directory
+* https://unix.stackexchange.com/questions/325705/why-is-pattern-command-true-useful
