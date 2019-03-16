@@ -184,10 +184,11 @@ Sample Jenkins declarative pipeline using these operations is:
 
 ```
 pipeline {
-    agent any
-    environment {
+   agent any
+   environment {
         DIST_ARCHIVE_VAR="dist.${JOB_NAME}-${BUILD_ID}.tar.gz"
-    }
+   }
+   stages {
     stage('Deploy Using SSH Steps') {
       steps {
        script {
@@ -218,6 +219,7 @@ pipeline {
        }
      }
    }
+  }
 }
 ```
 
