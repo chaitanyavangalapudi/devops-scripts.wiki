@@ -1,5 +1,9 @@
 * Move all files except one
 
+Add below line to your .bashrc or .bash_profile to extend the regex in your commands
+
+`shopt -s extglob`
+
 If the destination directory to which you need to move your files is present in SOURCE directory, you need to include Directory name also in the REGEX for Negation.
 
 ```
