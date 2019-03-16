@@ -4,7 +4,7 @@ Jenkins **SSH Pipeline Steps plugin** is very useful if you want to connect to a
 
 To add ssh credentials on Jenkins server UI, we need to have **Credentials Plugin** and **Credentials Binding Plugin** installed on Jenkins server. Log in to Jenkins and navigate to `System > Manage Jenkins > Manage Plugins`. Search for these two plugins in Available Plugins section, Install them and Restart Jenkins to make sure installations come into effect.
 
-# Step#2 Install and Configure SSH Steps Plugin
+# Step#2 Install SSH Steps Plugin
 
 Follow the above procedure and install **SSH Pipeline Steps plugin**, and restart Jenkins.
 
@@ -32,6 +32,9 @@ ssh deployment@remotehost
 cd .ssh
 cat ~/jenkins-privatekey-rsa.pub >> ~/.ssh/authorized_keys
 ```
+
+## Step#3.3 Change permissions of authorized_keys on remote box
+
 Make sure your .ssh directory has permissions **700** and your **authorized_keys** file has permissions **600** by Running below commands
 
 ```
@@ -40,7 +43,20 @@ chmod 700 ~/.ssh
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-SSH Credentials Plugin no longer supports SSH credentials from files on the Jenkins master file system, neither user-specified file paths nor ~/.ssh. Existing SSH credentials of these kinds are migrated to "directly entered" SSH credentials.
+# Step#4  Configure Credentials on Jenkins UI
+
+Goto `Credentials >> Add Credentials >> SSH Username with private key` on Jenkins UI and add below configuration
+
+* Select Scope as **Global** - so that this can be used by jobs
+* Enter ID - **JenkinsDeploymentKey**
+* Description - Deployment Private Key for Jenkins User
+* Username - **Jenkins**
+* Private Key - Enter Directly - Copy paste the contents of Jenkins **Private key** (/home/Jenkins/.ssh/jenkins-privatekey-rsa) into the Text Area
+* Passphrase - Enter **passphrase2019**
+
+**Note**: **SSH Credentials Plugin** no longer supports SSH credentials from files on the Jenkins master file system, neither user-specified file paths nor ~/.ssh. Existing SSH credentials of these kinds are migrated to "directly entered" SSH credentials. Refer link [https://jenkins.io/security/advisory/2018-06-25/#SECURITY-440](https://jenkins.io/security/advisory/2018-06-25/#SECURITY-440) for more details.
+
+
 
 ***
 
