@@ -251,7 +251,7 @@ stage('Deploy') {
 
 ```
 
-All the commands executed here starting with "!" are executed on the localhost shell. For more advanced configuration and execute other commands, use SSH Steps plugin, which we will discuss in another thread.
+All the commands executed here starting with "!" are executed on the localhost shell. Since **Publish over SSH** plugin runs the commands in Exec mode via SFTP, you can't run all commands. For more advanced configuration and execute other commands, use SSH Steps plugin, which we will discuss in another thread.
 
 ### References:
 
