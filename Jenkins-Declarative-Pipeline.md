@@ -1,4 +1,4 @@
-
+In this post, we are not going to discuss about Installation and basic setup of Jenkins like initial admin setup, plugins installation etc since there are plenty of blogs and posts about these topics. We will discuss about various issues encountered while configuring jenkins, building declarative pipeline.
 
 ***
 
