@@ -254,3 +254,4 @@ References:
 * https://www.regular-expressions.info/replacecharacters.html
 * https://unix.stackexchange.com/questions/281555/move-files-with-special-characters-to-new-directory
 * https://unix.stackexchange.com/questions/325705/why-is-pattern-command-true-useful
+* https://emilwypych.com/2017/07/14/use-credentials-jenkins-projects/
