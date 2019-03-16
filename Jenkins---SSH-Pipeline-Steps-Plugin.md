@@ -74,7 +74,7 @@ Select **Use password authentication, or use a different key**
 
 # Using SSH Pipeline Steps Plugin in Jenkins Declarative Pipeline
 
-Step #1 Discussion about Credentials Binding Plugin
+## Step #1 Discussion about Credentials Binding Plugin
 
 As discussed in [https://jenkins.io/doc/pipeline/steps/credentials-binding/](https://jenkins.io/doc/pipeline/steps/credentials-binding/) , this plugin supports various types of Credentials like usernameColonPassword, sshUserPrivateKey, string, AmazonWebServicesCredentialsBinding etc and it allows various kinds of credentials (secrets) to be used in idiosyncratic ways. Each binding will define an environment variable active within the scope of the step. You can then use them directly from any other steps that expect environment variables to be set.
 
@@ -84,7 +84,7 @@ As discussed in [https://jenkins.io/doc/pipeline/steps/credentials-binding/](htt
 
 In our case, we will concentrate on **sshUserPrivateKey** type of credential.
 
-Step #2 Discussion about sshUserPrivateKey Credentials
+## Step #2 Discussion about sshUserPrivateKey Credentials
 
 Copies the SSH key file given in the credentials to a temporary location, then sets a variable to that location. (The file is deleted when the build completes.) Also optionally sets variables for the SSH key's username and passphrase.
 Warning: if the master or slave node has multiple executors, any other build running concurrently on the same node will be able to read the contents of this file.
@@ -148,6 +148,37 @@ In this case, We need to use the **JenkinsDeploymentKeyCred** credential that we
 * Private key for server is stored in Jenkins with credential id ‘JenkinsPrivateKeyCred’ and can be accessible via variable ‘JenkinsPrivateKey’
 * Passphrase that we entered (**passphrase2019**) is accessible via ‘PASSPHRASE’
 * UserName is accessible via ‘USERNAME’
+
+
+## Step #3 Using SSH Pipeline Steps Plugin
+
+### Step #3.1 Populating the remote variable used for SSH connection
+
+As discussed in [https://github.com/jenkinsci/ssh-steps-plugin#examples](https://github.com/jenkinsci/ssh-steps-plugin#examples) , most of the steps in this plugin require a common step variable called **remote**, which is Map of remote node settings such as user name, password and so on.
+
+* Since we are using **public-key** authentication, we will use keyFileVariable, passphraseVariable, usernameVariable for our Remote connection, apart from HostName. For additional security, we went with passphrase for our ssh key generation and we will use that in our case.
+* Rather than using "Private key for public-key authentication", we will use "**Private key file name for public-key authentication**". This will be used as **identityFile** for our remote connection
+
+To Summarize, we will add below Fields to the **remote** variable
+
+* remote.host - HostName of remote deployment machine
+* remote.user - USERNAME
+* remote.passphrase - PASSPHRASE
+* remote.identityFile - JenkinsPrivateKey
+* remote.fileTransfer - File transfer method, that is SFTP or SCP. Defaults to SFTP. We will leave this as it is.
+
+### Step #3.2 Running the SSH operations
+
+The plugin supports various operations such as 
+
+* sshCommand - This step executes given command on remote node and responds with output.
+* sshScript - This step executes given script(file) on remote node and responds with output.
+* sshPut - Put a file or directory into the remote host.
+
+_Common Options:_
+**remote** variable which represents the Host config to run the command on is Mandatory for all these operations.
+**failOnError** option is also common across operations, with default value "true", If this is false, no job failure would occur though there is an error while running the command.
+
 
 ***
 
