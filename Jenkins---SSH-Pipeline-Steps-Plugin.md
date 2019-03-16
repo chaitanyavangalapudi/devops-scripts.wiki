@@ -176,8 +176,9 @@ The plugin supports various operations such as
 * sshPut - Put a file or directory into the remote host.
 
 _Common Options:_
-**remote** variable which represents the Host config to run the command on is Mandatory for all these operations.
-**failOnError** option is also common across operations, with default value "true", If this is false, no job failure would occur though there is an error while running the command.
+
+* **remote** variable which represents the Host config to run the command on is Mandatory for all these operations.
+* **failOnError** option is also common across operations, with default value "true", If this is false, no job failure would occur though there is an error while running the command.
 
 Sample Jenkins declarative pipeline using these operations is:
 
