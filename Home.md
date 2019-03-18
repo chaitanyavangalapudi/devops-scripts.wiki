@@ -8,4 +8,5 @@ This page contains helpful documents on typical problems and solutions for
 * Docker
 * Elastic Stack
 * Linux
+* Kafka
 * Nexus
