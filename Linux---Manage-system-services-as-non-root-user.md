@@ -21,7 +21,7 @@ Follow the steps below to configure sudo rules for non-root user (in our case de
 
 Edit your /etc/sudoers file with visudo (or vi /etc/sudoers) to add a Cmd_alias for the commands you want the unprivileged user to be able to use. Then add a line to allow the user to use the commands defined with the alias like below:
 
-# visudo
+### visudo
 
 ```
 ## Manage specific systemd services
@@ -115,7 +115,7 @@ deployment ALL= /usr/bin/systemctl restart crond
 
 # Other Configurations
 
-Suppose you want to give access to a group of users (let us say group name is deployment), then you can use configuration like below to give them sudo access (`/etc/sudoers.d/deployment`)
+Suppose you want to give access to a group of users (let us say group name is **deployment**), then you can use configuration like below to give them sudo access (`/etc/sudoers.d/deployment`)
 
 ```
 ## Allows people in group deployment to run all commands
