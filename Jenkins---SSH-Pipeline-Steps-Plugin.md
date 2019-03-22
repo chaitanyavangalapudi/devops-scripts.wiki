@@ -237,6 +237,22 @@ or
 
 (three \ because you have to escape the $ in Groovy too, to avoid it becomming a GString) 
 
+* If you want to run any script which is present on the remote machine use sshCommand
+
+```
+sshCommand remote: remote, command: './deploy.sh', failOnError: 'true'
+```
+* If you want to execute script present in your workspace on Jenkins server, you can use sshScript 
+
+```
+sshScript remote: remote, script: "deploy.sh"
+```
+
+If the script is not present in the workspace, Jenkins errors out
+
+```
+java.lang.IllegalArgumentException: /home/jenkins/jobs/myproject-pipeline/workspace/deploy.sh does not exist.
+```
 ***
 
 References:
