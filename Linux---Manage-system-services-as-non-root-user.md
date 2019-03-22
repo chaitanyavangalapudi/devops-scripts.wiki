@@ -9,7 +9,7 @@ In our case, let us assume that we want to run nginx process as non-root user (d
 /usr/bin/systemctl stop nginx
 nginx -t
 ```
-* Note: /usr/bin/systemctl status nginx (/usr/bin/systemctl status *) doesn't require sudo access. It can be run by any user, hence doesn't require sudo access.
+**Note:** /usr/bin/systemctl status nginx (/usr/bin/systemctl status *) doesn't require sudo access. It can be run by any user, hence doesn't require sudo access.
 
 Sudo access can be given to a user either by editing the /etc/sudoers file or placing separate file under /etc/sudoers.d/ for a specific user.
 
@@ -17,7 +17,7 @@ Sudo access can be given to a user either by editing the /etc/sudoers file or pl
 
 Follow the steps below to configure sudo rules for non-root user (in our case deployment) to run a specific systemctl command.
 
-## Step 1. Use the command “visudo” to configure the sudo rules to allow **deployment** user to run commands specified above for nginx process
+## Step #1 Use the command “visudo” to configure the sudo rules to allow **deployment** user to run commands specified above for nginx process
 
 Edit your /etc/sudoers file with visudo (or vi /etc/sudoers) to add a Cmd_alias for the commands you want the unprivileged user to be able to use. Then add a line to allow the user to use the commands defined with the alias like below:
 
@@ -62,7 +62,7 @@ Administrator. It usually boils down to these three things:
 
 ```
 
-## Step #4 Running a command for process specified in sudoers file but adding .service string
+## Step #5 Running a command for process specified in sudoers file but adding .service string
 
 ```
 [deployment@localhost ~]$ sudo systemctl restart nginx.service
@@ -79,6 +79,7 @@ Administrator. It usually boils down to these three things:
 ```
 
 **NOTE:** sudoers requires exact syntax specified in the file, so care needs to be taken to ensure the commands specified match with the expected commands to be run.
+
 As seen in the example below “nginx.service” and “nginx” are actually the same when we use them with systemctl but for the sudoers file they are 2 different commands and will throw an error as shown below:
 
 **NOTE:** If you want sudo command for a user without password add line like below for that particular user with NOPASSWD
@@ -101,7 +102,7 @@ It is also good practice to place any edits in your `/etc/sudoers.d/filename` ra
 
 ```
 
-Note: That # in front of the includedir is not a comment. It must remain as it is.
+**Note:** That # in front of the includedir is not a comment. It must remain as it is.
 
 Add below lines to a new file `/etc/sudoers.d/deployment`
 
