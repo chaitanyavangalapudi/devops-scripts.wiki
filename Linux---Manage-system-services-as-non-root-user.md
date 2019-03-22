@@ -91,7 +91,7 @@ deployment ALL= NOPASSWD: /usr/bin/systemctl restart jenkins
 deployment ALL= /usr/bin/systemctl restart crond
 ```
 
-# Method #1 Adding separate file under /etc/sudoers.d for each user
+# Method #2 Adding separate file under /etc/sudoers.d for each user
 
 It is also good practice to place any edits in your `/etc/sudoers.d/filename` rather than directly editing the sudoers file. Make sure to point to your sudoers.d/filename in the sudoers, which most new distros do anyway. Placing these 2 lines in your **sudoers**  file should do the trick:
 
@@ -112,6 +112,29 @@ deployment ALL= NOPASSWD: /usr/bin/systemctl restart jenkins
 deployment ALL= /usr/bin/systemctl restart crond
 ```
 
+# Other Configurations
+
+Suppose you want to give access to a group of users (let us say group name is deployment), then you can use configuration like below to give them sudo access (`/etc/sudoers.d/deployment`)
+
+```
+## Allows people in group deployment to run all commands
+%deployment  ALL=(ALL)       ALL
+
+## Same thing without a password
+# %deployment        ALL=(ALL)       NOPASSWD: ALL
+
+## Allows members of the users group to mount and unmount the
+## cdrom as root
+# %users  ALL=/sbin/mount /mnt/cdrom, /sbin/umount /mnt/cdrom
+
+%deployment ALL=/usr/bin/systemctl restart httpd.service
+%deployment ALL=/usr/bin/systemctl stop httpd.service
+%deployment ALL=NOPASSWD: /usr/bin/systemctl start httpd.service 
+
+Cmnd_Alias SYSTEMD_NGINX = /usr/bin/journalctl, /usr/bin/systemctl start nginx, /usr/bin/systemctl restart nginx, /usr/bin/systemctl stop nginx, nginx -t
+%deployment ALL=NOPASSWD: SYSTEMD_NGINX 
+
+```
 
 ***
 
