@@ -176,7 +176,7 @@ firewall-cmd --zone=public --permanent --add-port=8081/tcp
 firewall-cmd --reload
 ```
 
-You can access nexus at http://<nexus-ip>:8081/
+You can access nexus at http://nexus-ip:8081/
 
 **References:**
 
