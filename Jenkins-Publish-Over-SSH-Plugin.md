@@ -263,5 +263,5 @@ All the commands executed here starting with "!" are executed on the localhost s
 * https://linuxtechlab.com/how-to-easily-add-ssh-credentials-on-jenkins-server/
 * https://www.digitalocean.com/community/tutorials/how-to-configure-ssh-key-based-authentication-on-a-linux-server
 * https://medium.com/@weblab_tech/how-to-publish-artifacts-in-jenkins-f021b17fde71
-
-
+* https://stackoverflow.com/questions/22158092/jenkins-transferring-0-files-using-publish-over-ssh-plugin
+* https://wiki.jenkins.io/display/JENKINS/Publish+Over#PublishOver-transfer
