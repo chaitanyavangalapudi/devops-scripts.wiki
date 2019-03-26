@@ -188,6 +188,7 @@ You can access nexus at http://nexus-ip:8081/
 * https://devopscube.com/how-to-install-latest-sonatype-nexus-3-on-linux/
 * https://help.sonatype.com/repomanager3/installation/configuring-the-runtime-environment
 * https://drmanalo.github.io/blog/2017/installing-nexus-centos7.html
+* http://clusterfrak.com/sysops/app_installs/nexus_install/
 
 
 ***
