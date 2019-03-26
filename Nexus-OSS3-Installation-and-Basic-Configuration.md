@@ -204,3 +204,8 @@ We are not going to use Nexus Repository Pro and IQ Server. These two are out of
 
 * https://www.sonatype.com/nexus-repository-oss-vs.-pro-features
 * https://www.sonatype.com/repository-pro-3-upgrade
+
+**Nexus P2 Repositories:**
+
+* https://www.vogella.com/tutorials/Nexus/article.html
+* https://help.sonatype.com/repomanager2/p2-repositories
