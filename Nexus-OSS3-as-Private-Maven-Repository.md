@@ -25,7 +25,7 @@ Go to `Settings >> Administration >> Security >> Roles >> Create role`
 * Role name as "**Deployment Role**"
 * Role Description as desired
 * From the privileges available, search for "**nx-repository-view**" , select the first role with three asterisks
-* Add privilege : nx-repository-view-*-*-*   
+* Add privilege : "nx-repository-view-*-*-*"
 * Click on Create role
 
 This will add a new role "nx-deploy" which has permissions to push artifacts to our private maven repository.
