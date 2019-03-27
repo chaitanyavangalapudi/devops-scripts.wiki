@@ -70,7 +70,7 @@ pipeline {
 }
 ```
 
-Here the generated job name ${JOB_NAME} looks like `**my-pipeline/release**`. If you want to use it in your file names, replace the `"/"` character to avoid any issues. You can use **when** conditional with **expression** block to add any checks on branch names.
+Here the generated job name ${JOB_NAME} looks like `my-pipeline/release`. If you want to use it in your file names, replace the `"/"` character to avoid any issues. You can use **when** conditional with **expression** block to add any checks on branch names.
 
 ***
 
