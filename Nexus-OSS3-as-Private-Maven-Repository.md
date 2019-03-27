@@ -24,7 +24,7 @@ Go to `Settings >> Administration >> Security >> Roles >> Create role`
 * Enter Role ID as "**nx-deploy**"
 * Role name as "**Deployment Role**"
 * Role Description as desired
-* From the privileges available, search for "**nx-repository-view**" , selec the first role with three asterisks
+* From the privileges available, search for "**nx-repository-view**" , select the first role with three asterisks
 * Add privilege : nx-repository-view-*-*-*   
 * Click on Create role
 
