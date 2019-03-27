@@ -30,7 +30,7 @@ Go to `Settings >> Administration >> Security >> Roles >> Create role`
 
 This will add a new role "nx-deploy" which has permissions to push artifacts to our private maven repository.
 
-### Step #2.1  Create Deployment User
+### Step #2.2  Create Deployment User
 
 Go to `Settings >> Administration >> Security >> Users >> Create local user`
 
