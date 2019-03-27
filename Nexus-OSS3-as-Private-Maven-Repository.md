@@ -38,7 +38,7 @@ Go to `Settings >> Administration >> Security >> Users >> Create local user`
 * Enter First Name, Last Name, Email as desired
 * Enter Password of your choice.
 * Select Status as Active
-* From List of available Roles choose nx-deploy (which we just created above) and add to Granted Role using **>** button
+* From List of available Roles choose **nx-deploy** (which we just created above) and add to Granted Role using **>** button
 * Click on "Create local user"
 
 This will add a new user "deployment" which has all privileges required to deploy artifacts to our private maven repository.
