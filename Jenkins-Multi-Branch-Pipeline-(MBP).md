@@ -1,6 +1,6 @@
 The Multi Branch Pipeline (MBP) allows you to automatically create a pipeline for all branches on SCM repository. MBP works using a Jenkinsfile that is checked-in along with your source code. A Jenkinsfile is nothing but a pipeline script that defines your CI/CD pipeline. Also the MBP is designed to trigger a build whenever there is a code push on any of the branches on your Git repository.
 
-Install below plugins which will be useful in executing Jenkins Declarative pipeline script for MBP.
+Install below plugins which will be useful in building/executing Jenkins Declarative pipeline for MBP.
 
 * **Pipeline: SCM Step**
 * **Pipeline: Declarative**
