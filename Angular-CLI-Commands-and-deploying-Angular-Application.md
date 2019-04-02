@@ -25,7 +25,7 @@ server {
 }
 ```
 
-After this, restart nginx server.
+After this, restart nginx server by running `systemctl restart nginx`.
 
 **References:**
 
