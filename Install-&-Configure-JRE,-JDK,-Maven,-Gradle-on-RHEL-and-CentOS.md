@@ -9,18 +9,18 @@ You can install OpenJDK using yum by typing the following command on Development
 
 `sudo yum install java-1.8.0-openjdk-devel`
 
-### Install OpenJDK 8 JRE
-
-You can install OpenJDK 8 JRE using yum by typing the following command on deployment machines:
-
-`sudo yum install java-1.8.0-openjdk`
-
 After this export JAVA_HOME environment variable like
 
 ```
 export JAVA_HOME=/usr/java/jdk1.8.0_161
 export PATH=$PATH:$JAVA_HOME/bin
 ```
+
+### Install OpenJDK 8 JRE
+
+You can install OpenJDK 8 JRE using yum by typing the following command on deployment machines:
+
+`sudo yum install java-1.8.0-openjdk`
 
 **References:**
 
