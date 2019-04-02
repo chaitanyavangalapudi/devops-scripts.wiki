@@ -38,7 +38,7 @@ Apache Maven is a open source software project management and build automation t
 
 Go to the official [Apache Maven download page](https://maven.apache.org/download.cgi) and copy the link to latest version of maven tar file and download using wget command to $USER_HOME (home directory). In our case we will install Maven 3.6.
 
-* Download Maven 3.6 binary
+* Download Maven 3.6 binary using below command
 ```
 wget http://mirrors.estointernet.in/apache/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz
 ```
@@ -47,7 +47,6 @@ OR
 
 ```
 wget http://www-us.apache.org/dist/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz
-
 ```
 
 * Extract the downloaded archive file, and create softlink.
