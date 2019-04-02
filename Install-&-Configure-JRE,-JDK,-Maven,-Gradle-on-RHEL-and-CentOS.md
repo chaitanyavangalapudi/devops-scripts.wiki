@@ -68,7 +68,7 @@ Add the following configuration in ‘maven.sh’ configuration file.
 
 ```
 # Apache Maven Environment Variables
-export M2_HOME=/usr/local/src/apache-maven
+export M2_HOME=/opt/maven
 export PATH=${PATH}:${M2_HOME}/bin
 ```
 
