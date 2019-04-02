@@ -34,7 +34,7 @@ You can install OpenJDK 8 JRE using yum by typing the following command on deplo
 
 Apache Maven is a open source software project management and build automation tool, that is based on the conception of a project object model (POM), which is primarily used for deploying Java-based applications. Maven 3.3+ requires JDK 1.7 or above to execute. Install JDK following the procedure discussed above.
 
-### Install Apache Maven on CentOS 7
+### Install Apache Maven
 
 Go to the official [Apache Maven download page](https://maven.apache.org/download.cgi) and copy the link to latest version of maven tar file and download using wget command to $USER_HOME (home directory). In our case we will install Maven 3.6.
 
