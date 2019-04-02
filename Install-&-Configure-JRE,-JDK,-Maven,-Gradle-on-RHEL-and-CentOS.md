@@ -61,9 +61,11 @@ We need to configure the environment variables for Apache Maven by creating scri
 
 Add the following configuration in ‘maven.sh’ configuration file.
 
+```
 # Apache Maven Environment Variables
 export M2_HOME=/usr/local/src/apache-maven
 export PATH=${PATH}:${M2_HOME}/bin
+```
 
 * Now make the ‘maven.sh’ configuration file executable and then load the configuration by running the ‘source’ command.
 
