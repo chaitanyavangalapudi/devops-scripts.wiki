@@ -39,11 +39,16 @@ Apache Maven is a open source software project management and build automation t
 Go to the official [Apache Maven download page](https://maven.apache.org/download.cgi) and copy the link to latest version of maven tar file and download using wget command to $USER_HOME (home directory). In our case we will install Maven 3.6.
 
 * Download Maven 3.6 binary
-`wget http://mirrors.estointernet.in/apache/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz`
+```
+wget http://mirrors.estointernet.in/apache/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz
+```
 
 OR
 
-`wget http://www-us.apache.org/dist/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz`
+```
+wget http://www-us.apache.org/dist/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.tar.gz
+
+```
 
 * Extract the downloaded archive file, and create softlink.
 
@@ -55,6 +60,7 @@ ln -s /opt/apache-maven-3.6.0 /opt/maven
 To upgrade your Maven installation, simply unpack the newer version and change the symlink to point to it.
 
 * Configure Apache Maven Environment
+
 We need to configure the environment variables for Apache Maven by creating script file ‘maven.sh’ in the ‘/etc/profile.d’ directory.
  
 `vi /etc/profile.d/maven.sh`
