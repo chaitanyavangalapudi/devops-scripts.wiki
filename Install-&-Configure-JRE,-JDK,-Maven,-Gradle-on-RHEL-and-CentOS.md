@@ -9,7 +9,7 @@ You can install OpenJDK using yum by typing the following command on Development
 
 `sudo yum install java-1.8.0-openjdk-devel`
 
-After this export JAVA_HOME environment variable like
+After this export JAVA_HOME environment variable by adding below lines to your /etc/profile or user specific .bash_profile file.
 
 ```
 export JAVA_HOME=/usr/java/jdk1.8.0_161
