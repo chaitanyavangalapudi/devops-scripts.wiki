@@ -60,7 +60,7 @@ pipeline {
         }
         stage('Conditional on Branch') {
             when {
-              expression { branch 'release' }
+              branch 'release'
             }
             steps {
                 echo "Demonstration to use Branch name in conditional: ${DIST_ARCHIVE_VAR}"                
