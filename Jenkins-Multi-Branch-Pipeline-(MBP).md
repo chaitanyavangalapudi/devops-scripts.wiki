@@ -80,3 +80,5 @@ Here the generated job name ${JOB_NAME} looks like `my-pipeline/release`. If you
 * https://jenkins.io/doc/tutorials/build-a-multibranch-pipeline-project/
 * https://jenkins.io/blog/2018/04/09/whats-in-declarative/
 * https://stackoverflow.com/questions/37816624/multibranch-pipeline-vs-pipeline-job
+* https://jenkins.io/blog/2015/12/03/pipeline-as-code-with-multibranch-workflows-in-jenkins/
+* https://issues.jenkins-ci.org/browse/JENKINS-50880
