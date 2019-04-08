@@ -228,6 +228,7 @@ References:
 
 ***
 * https://blog.sonatype.com/using-nexus-3-as-your-repository-part-3-docker-images
+* https://help.sonatype.com/repomanager3/private-registry-for-docker
 * https://help.sonatype.com/repomanager3/private-registry-for-docker/ssl-and-repository-connector-configuration
 * https://docs.docker.com/registry/insecure/
 * https://docs.docker.com/engine/reference/commandline/pull/
